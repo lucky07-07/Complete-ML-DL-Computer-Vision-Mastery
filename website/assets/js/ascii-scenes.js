@@ -162,6 +162,189 @@
     },
   });
 
+  // ---------------------------------------------------------------- ALGEBRA
+  R({
+    id: "function-machine", group: "Mathematics", title: "Algebra: a function is a machine",
+    link: "00_Mathematics/01_Algebra/01_Variables_and_Functions/", steps: 102, rate: 4,
+    phases: [
+      { name: "One machine", text: "A <b>function</b> takes an input, applies a rule, and gives exactly one output. Here the rule is <code>f(x) = 2x + 3</code>: double, then add 3. Each output becomes a dot on the graph; the dots fall on a straight line." },
+      { name: "Chain: f(h(x))", text: "<b>Composition</b>: the output of one machine is the input of the next. First <code>h</code> squares the number, then <code>f</code> doubles and adds 3. So <code>f(h(2)) = f(4) = 11</code>." },
+      { name: "Swap the order", text: "Same two machines, opposite order: <code>h(f(x))</code>. Now <code>h(f(2)) = h(7) = 49</code>, not 11. The order of machines matters, just as the order of layers matters in a neural network." },
+    ],
+    phase: byRanges([0, 42, 72]),
+    init(S) {
+      const f = (x) => 2 * x + 3, h = (x) => x * x;
+      S.jobs = [];
+      for (let x = -3; x <= 3; x++) S.jobs.push({ p: 0, x, a: ["x 2", "+ 3"], v1: 2 * x, v2: f(x) });
+      for (let x = -2; x <= 2; x++) S.jobs.push({ p: 1, x, a: ["h: square", "f: 2x+3"], v1: h(x), v2: f(h(x)) });
+      for (let x = -2; x <= 2; x++) S.jobs.push({ p: 2, x, a: ["f: 2x+3", "h: square"], v1: f(x), v2: h(f(x)) });
+      S.at = (k) => ({ j: Math.min(Math.floor(k / 6), S.jobs.length - 1), s: k % 6 });
+    },
+    readouts(S, k) {
+      const { j, s } = S.at(k), J = S.jobs[j];
+      return [["input x", J.x], ["after 1st machine", s >= 2 ? J.v1 : "..."], ["output", s >= 5 ? J.v2 : "..."],
+        ["rule", ["2x + 3", "f(h(x)) = 2x^2 + 3", "h(f(x)) = (2x + 3)^2"][J.p]]];
+    },
+    render(g, S, k, f) {
+      const { j, s } = S.at(k), J = S.jobs[j];
+      // pipeline: input -> box1 -> box2 -> output
+      g.text(0, 4, "x = " + J.x, 1);
+      g.line(8, 4, 13, 4, "-", 2); g.box(14, 2, 12, 5, J.p === 0 ? 3 : 4); g.text(15 + Math.floor((10 - J.a[0].length) / 2), 4, J.a[0], 1);
+      g.line(26, 4, 31, 4, "-", 2); g.box(32, 2, 12, 5, J.p === 0 ? 3 : 4); g.text(33 + Math.floor((10 - J.a[1].length) / 2), 4, J.a[1], 1);
+      g.line(44, 4, 49, 4, "-", 2); g.text(50, 4, s >= 5 ? "= " + J.v2 : "= ?", s >= 5 ? 3 : 2);
+      const path = [9, 12, 20, 29, 38, 47], pos = s < 5 ? lerp(path[s], path[s + 1], f) : 47;
+      if (s < 5) g.set(Math.round(pos), 3, "o", 3);
+      if (s >= 2) g.text(17, 7, "= " + J.v1, 4);
+      if (s >= 4) g.text(35, 7, "= " + J.v2, 4);
+      // finished jobs of this phase
+      const done = S.jobs.map((q, i) => [q, i]).filter(([q, i]) => q.p === J.p && (i < j || (i === j && s >= 5)));
+      if (J.p === 0) {
+        const F = frame(30, 9, 62, 21, -3.5, 3.5, -4, 10); F.axes(g);
+        g.line(F.X(0), 9, F.X(0), 21, ":", 2); g.line(30, F.Y(0), 62, F.Y(0), ".", 2);
+        if (done.length === 7) for (let gx = 31; gx <= 62; gx++) { const x = -3.5 + (gx - 30) / 32 * 7, y = F.Y(2 * x + 3); if (y >= 9 && y <= 20) g.set(gx, y, "-", 2); }
+        done.forEach(([q]) => g.set(F.X(q.x), F.Y(q.v2), "@", 3));
+        g.text(0, 10, " x | f(x)", 2); g.text(0, 11, "---+-----", 2);
+        done.forEach(([q], i) => g.text(0, 12 + i, `${String(q.x).padStart(2)} | ${String(q.v2).padStart(3)}`, 1));
+      } else {
+        const fh = (x) => 2 * x * x + 3, hf = (x) => (2 * x + 3) ** 2;
+        g.text(4, 10, "  x | f(h(x)) | h(f(x))", 2); g.text(4, 11, "----+---------+--------", 2);
+        for (let x = -2; x <= 2; x++) {
+          const row = 12 + (x + 2) * 2;
+          const showA = J.p === 2 || done.some(([q]) => q.x === x), showB = J.p === 2 && done.some(([q]) => q.x === x);
+          g.text(4, row, `${String(x).padStart(3)} | ${showA ? String(fh(x)).padStart(7) : "      ."} | ${showB ? String(hf(x)).padStart(6) : "     ."}`, 1);
+        }
+        g.text(32, 20, J.p === 1 ? "square first, then 2x+3" : "2x+3 first, then square", J.p === 1 ? 4 : 5);
+      }
+    },
+  });
+
+  R({
+    id: "two-lines", group: "Mathematics", title: "Algebra: two equations, two lines, one answer?",
+    link: "00_Mathematics/01_Algebra/02_Linear_Equations/", steps: 90, rate: 6,
+    phases: [
+      { name: "One solution", text: "Each <b>linear equation</b> in two unknowns is a straight line. <code>x + y = 5</code> and <code>x - y = 1</code> cross at exactly one point, <code>(3, 2)</code>: the only pair that makes both true. The <b>determinant</b> is -2, not 0, so a unique answer exists." },
+      { name: "No solution", text: "<code>x + y = 5</code> and <code>2x + 2y = 12</code> have the same slope, so the lines are <b>parallel</b> and never meet. The determinant is 0 and <code>np.linalg.solve</code> refuses: \"Singular matrix\"." },
+      { name: "Infinitely many", text: "<code>2x + 2y = 10</code> is just <code>x + y = 5</code> doubled: the same line drawn twice. Every point on it works, so there is no single answer. The determinant is 0 again." },
+    ],
+    phase: byRanges([0, 30, 60]),
+    init(S) {
+      // each system: a1 x + b1 y = c1 ; a2 x + b2 y = c2
+      S.sys = [[1, 1, 5, 1, -1, 1], [1, 1, 5, 2, 2, 12], [1, 1, 5, 2, 2, 10]].map(([a1, b1, c1, a2, b2, c2]) => {
+        const det = a1 * b2 - b1 * a2;
+        let kind, sol = null;
+        if (det !== 0) { sol = [(c1 * b2 - b1 * c2) / det, (a1 * c2 - c1 * a2) / det]; kind = "one solution"; }
+        else kind = (a1 * c2 === a2 * c1) ? "infinitely many" : "no solution";
+        return { e: [[a1, b1, c1], [a2, b2, c2]], det, sol, kind };
+      });
+    },
+    readouts(S, k) {
+      const q = S.sys[Math.floor(k / 30)], t = k % 30, eq = ([a, b, c]) => `${a === 1 ? "" : a}x ${b < 0 ? "-" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}y = ${c}`;
+      return [["equation 1", eq(q.e[0])], ["equation 2", t >= 12 ? eq(q.e[1]) : "..."], ["determinant", t >= 24 ? q.det : "..."],
+        ["result", t >= 24 ? (q.sol ? `x = ${q.sol[0]}, y = ${q.sol[1]}` : q.kind) : "..."]];
+    },
+    render(g, S, k) {
+      const q = S.sys[Math.floor(k / 30)], t = k % 30;
+      const F = frame(4, 1, 60, 20, -1, 7, -2, 7); F.axes(g);
+      g.line(F.X(0), 1, F.X(0), 20, ":", 2); g.line(4, F.Y(0), 60, F.Y(0), ".", 2);
+      g.text(F.X(0) + 1, 1, "y", 2); g.text(60, F.Y(0) - 1, "x", 2);
+      const draw = ([a, b, c], upto, ch, ink) => {
+        for (let gx = 5; gx <= 60; gx++) {
+          if ((gx - 5) / 55 > upto) break;
+          const x = -1 + (gx - 4) / 56 * 8, y = (c - a * x) / b, gy = F.Y(y);
+          if (gy >= 1 && gy <= 20) g.set(gx, gy, ch, ink);
+        }
+      };
+      draw(q.e[0], Math.min(1, t / 11), "-", 3);
+      const same = q.kind === "infinitely many";
+      if (t >= 12) draw(q.e[1], Math.min(1, (t - 12) / 11), same ? "=" : "~", same ? 4 : 5);
+      if (t >= 24) {
+        if (q.sol) { const gx = Math.round(F.X(q.sol[0])), gy = Math.round(F.Y(q.sol[1])); g.set(gx, gy, "@", 5); g.text(gx - 8, gy, `(${q.sol[0]}, ${q.sol[1]})`, 5); }
+        else g.text(34, 2, q.kind === "no solution" ? "parallel: never meet" : "same line: meet everywhere", 5);
+        g.text(34, 3, "det = " + q.det, 4);
+      }
+    },
+  });
+
+  R({
+    id: "slope-intercept", group: "Mathematics", title: "Algebra: slope, intercept and distance",
+    link: "00_Mathematics/01_Algebra/03_Graphs_and_Coordinates/", steps: 80, rate: 6,
+    phases: [
+      { name: "Slope", text: "In <code>y = mx + c</code> the <b>slope</b> <code>m</code> is rise over run: how far the line goes up for one step right (the small triangle). Positive slope climbs to the right, 0 is flat, negative falls." },
+      { name: "Intercept", text: "Now the slope stays 0.5 and the <b>intercept</b> <code>c</code> changes. The whole line slides up or down without turning. <code>c</code> is where the line crosses the y-axis, the output when <code>x = 0</code>: in ML it is the bias <code>b</code>." },
+      { name: "Distance", text: "From <code>P(1, 2)</code> to <code>Q(4, 6)</code>: run 3, rise 4. <b>Pythagoras</b> gives the straight-line distance <code>&radic;(3&sup2; + 4&sup2;) = 5</code>. The same formula, with more terms, measures how similar two data points are." },
+    ],
+    phase: byRanges([0, 40, 64]),
+    init(S) {
+      S.mc = (k) => {
+        if (k < 20) return [lerp(0, 2, k / 19), 1];
+        if (k < 40) return [lerp(2, -2, (k - 20) / 19), 1];
+        if (k < 64) return [0.5, lerp(-2, 3, (k - 40) / 23)];
+        return [4 / 3, 2 / 3];
+      };
+    },
+    readouts(S, k) {
+      const [m, c] = S.mc(k);
+      if (k >= 64) return [["run", 3], ["rise", 4], ["slope", "4/3 = 1.33"], ["distance", "5"]];
+      return [["slope m", m.toFixed(2)], ["intercept c", c.toFixed(2)], ["rise for run 1", m.toFixed(2)], ["line", `y = ${m.toFixed(2)}x ${c < 0 ? "-" : "+"} ${Math.abs(c).toFixed(2)}`]];
+    },
+    render(g, S, k) {
+      const F = frame(4, 1, 60, 20, -1, 6, -3, 8); F.axes(g);
+      const ox = Math.round(F.X(0)), oy = Math.round(F.Y(0));
+      g.line(ox, 1, ox, 20, ":", 2); g.line(4, oy, 60, oy, ".", 2); g.text(ox + 1, 1, "y", 2); g.text(60, oy - 1, "x", 2);
+      const [m, c] = S.mc(k);
+      for (let gx = 5; gx <= 60; gx++) { const x = -1 + (gx - 4) / 56 * 7, gy = F.Y(m * x + c); if (gy >= 1 && gy <= 20) g.set(gx, gy, "*", k >= 64 ? 2 : 3); }
+      if (k < 40) {
+        const x1 = 1, y1 = m * 1 + c;
+        g.line(F.X(x1), F.Y(y1), F.X(x1 + 1), F.Y(y1), "-", 4); g.line(F.X(x1 + 1), F.Y(y1), F.X(x1 + 1), F.Y(y1 + m), "|", 5);
+        g.text(F.X(x1) + 1, F.Y(y1) + (m >= 0 ? 1 : -1), "run 1", 4); g.text(F.X(x1 + 1) + 2, F.Y(y1 + m / 2), "rise " + m.toFixed(2), 5);
+      } else if (k < 64) {
+        g.set(ox, F.Y(c), "@", 5); g.text(ox + 2, F.Y(c) - 1, "c = " + c.toFixed(2), 5);
+      } else {
+        const t = Math.min(1, (k - 64) / 8);
+        g.line(F.X(1), F.Y(2), F.X(1 + 3 * t), F.Y(2), "-", 4);
+        if (k >= 68) g.line(F.X(4), F.Y(2), F.X(4), F.Y(2 + 4 * Math.min(1, (k - 68) / 6)), "|", 5);
+        if (k >= 72) g.line(F.X(1), F.Y(2), F.X(4), F.Y(6), "#", 3);
+        g.set(F.X(1), F.Y(2), "P", 1); g.set(F.X(4), F.Y(6), "Q", 1);
+        g.text(F.X(2), F.Y(2) + 1, "run 3", 4); if (k >= 68) g.text(F.X(4) + 2, F.Y(4), "rise 4", 5);
+        if (k >= 72) g.text(F.X(1) - 2, F.Y(4.5), "distance 5", 3);
+      }
+    },
+  });
+
+  R({
+    id: "exp-log", group: "Mathematics", title: "Exponents and logs: doubling, then taming it",
+    link: "00_Mathematics/01_Algebra/04_Exponents_and_Logarithms/", steps: 22, rate: 2,
+    phases: [
+      { name: "Normal axis", text: "Two ways to grow from 100: <b>add 50</b> every hour (<code>-</code>) or <b>double</b> every hour (<code>@</code>). For a few hours they look alike. After 10 hours, adding gives 600 and doubling gives 102,400. On a normal axis the early doubling values are squashed flat at the bottom." },
+      { name: "Log axis", text: "Same numbers, but each step up the axis now <b>multiplies</b> by 10 instead of adding. Doubling becomes a straight line: the <b>logarithm</b> counts how many times we multiplied. <code>log2(102400 / 100) = 10</code> doublings. Adding 50 bends over, because it grows ever more slowly in multiplying terms." },
+    ],
+    phase: byRanges([0, 11]),
+    init(S) {
+      S.lin = Array.from({ length: 11 }, (_, t) => 100 + 50 * t);
+      S.dbl = Array.from({ length: 11 }, (_, t) => 100 * 2 ** t);
+    },
+    readouts(S, k) {
+      const t = k % 11;
+      return [["hour", t], ["add 50", S.lin[t].toLocaleString("en-IN")], ["double", S.dbl[t].toLocaleString("en-IN")], ["doublings = log2(value/100)", Math.log2(S.dbl[t] / 100).toFixed(0)]];
+    },
+    render(g, S, k) {
+      const log = k >= 11, t = k % 11;
+      const F = log ? frame(9, 1, 60, 19, 0, 10, 2, 5.1) : frame(9, 1, 60, 19, 0, 10, 0, 105000);
+      F.axes(g);
+      const Yv = (v) => Math.round(F.Y(log ? Math.log10(v) : v));
+      const ticks = log ? [[100, "100"], [1000, "1k"], [10000, "10k"], [100000, "100k"]] : [[0, "0"], [25000, "25k"], [50000, "50k"], [75000, "75k"], [100000, "100k"]];
+      ticks.forEach(([v, s]) => { g.text(8 - s.length, Yv(v), s, 2); for (let x = 10; x <= 60; x += 3) g.set(x, Yv(v), ".", 2); });
+      for (let i = 0; i <= 10; i += 2) g.text(Math.round(F.X(i)), 20, String(i), 2);
+      g.text(28, 21, "hours", 2);
+      for (let i = 0; i <= t; i++) {
+        g.set(Math.round(F.X(i)), Yv(S.lin[i]), "-", 4);
+        g.set(Math.round(F.X(i)), Yv(S.dbl[i]), "@", i === t ? 5 : 3);
+      }
+      g.text(12, 1, log ? "LOG axis: x10 per step" : "NORMAL axis", log ? 4 : 1);
+      g.text(42, 21, "@ double  - add 50", 2);
+    },
+  });
+
   // ======================================================= MACHINE LEARNING
   R({
     id: "linear-regression", group: "Machine Learning", title: "Linear regression learns a line",

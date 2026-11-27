@@ -25,6 +25,11 @@ COPY_EXT = {".md", ".ipynb", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 SCENES = {
     "00_Mathematics": ["everything-is-numbers"],
     "00_Mathematics/00_Why_Mathematics": ["everything-is-numbers", "gradient-descent"],
+    "00_Mathematics/01_Algebra": ["function-machine", "exp-log"],
+    "00_Mathematics/01_Algebra/01_Variables_and_Functions": ["function-machine"],
+    "00_Mathematics/01_Algebra/02_Linear_Equations": ["two-lines"],
+    "00_Mathematics/01_Algebra/03_Graphs_and_Coordinates": ["slope-intercept"],
+    "00_Mathematics/01_Algebra/04_Exponents_and_Logarithms": ["exp-log"],
     "00_Mathematics/02_Probability_Statistics": ["galton-board"],
     "00_Mathematics/03_Linear_Algebra": ["matrix-transform"],
     "00_Mathematics/04_Calculus": ["gradient-descent"],
@@ -195,6 +200,11 @@ def write_pages(lessons: list[dict]) -> None:
 # --------------------------------------------------------------- navigation
 NAV_TITLES = {
     "00_Mathematics/00_Why_Mathematics": "00 · Why mathematics?",
+    "00_Mathematics/01_Algebra": "01 · Algebra",
+    "00_Mathematics/01_Algebra/01_Variables_and_Functions": "01 · Variables and functions",
+    "00_Mathematics/01_Algebra/02_Linear_Equations": "02 · Linear equations",
+    "00_Mathematics/01_Algebra/03_Graphs_and_Coordinates": "03 · Graphs and coordinates",
+    "00_Mathematics/01_Algebra/04_Exponents_and_Logarithms": "04 · Exponents and logarithms",
 }
 
 
@@ -206,6 +216,8 @@ def nav_for(dir_rel: Path) -> list | str:
         items.append((dir_rel / "README.md").as_posix())
     for nb in sorted(d.glob("*.ipynb")):
         items.append({"Notebook": (dir_rel / nb.name).as_posix()})
+    for md in sorted(p for p in d.glob("*.md") if p.name != "README.md"):   # e.g. chapter quizzes
+        items.append({h1(md.read_text(encoding="utf-8"), md.stem): (dir_rel / md.name).as_posix()})
     for sub in sorted(p for p in d.iterdir() if p.is_dir() and p.name not in {"images", "assets"}):
         if not (sub / "README.md").exists():
             continue
