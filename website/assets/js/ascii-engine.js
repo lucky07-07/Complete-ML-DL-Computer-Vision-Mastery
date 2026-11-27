@@ -11,6 +11,13 @@
  *   phases: [{name, text}], phase(S, k) -> index into phases,
  *   readouts(S, k) -> [[label, value], ...],
  *   init(S, rng), render(g, S, k, f)
+ * Optional, for hands-on scenes:
+ *   params: [{id, label, min, max, step, value, fmt}]  -> sliders; S.params[id]
+ *   compute(S)        re-runs the algorithm after a slider or pointer change
+ *                     (if absent, init is re-run with the same seed)
+ *   pointer(S, gx, gy, type) type = "down" | "drag" | "hover" | "up";
+ *                     return "compute" to re-run the algorithm, true to redraw
+ *   hint: short text shown next to the controls ("Click to move the point")
  *
  * Markup:
  *   <div class="ink-figure" data-scene="id"></div>   compact card (status line)
@@ -81,7 +88,7 @@
     constructor(host, scene, mode) {
       this.host = host; this.scene = scene; this.mode = mode;
       this.g = new Grid(COLS, ROWS);
-      this.S = {}; scene.init(this.S, rng(scene.seed || 7));
+      this.S = this.fresh();
       this.d = 0; this.speed = 1; this.playing = !reduced; this.visible = true; this.lastPhase = -1;
       this.build();
       new ResizeObserver(() => this.resize()).observe(this.stage);
@@ -90,6 +97,71 @@
       Player.all.push(this);
     }
     get k() { return Math.floor(this.d); }
+    fresh(params) {
+      const s = this.scene, S = { params: {} };
+      (s.params || []).forEach((p) => { S.params[p.id] = params ? params[p.id] : p.value; });
+      s.init(S, rng(s.seed || 7));
+      if (s.compute) s.compute(S);
+      return S;
+    }
+    recompute(full) {
+      const s = this.scene;
+      if (full || !s.compute) this.S = this.fresh(this.S.params); else s.compute(this.S);
+      this.d = Math.min(this.d, s.steps - 1);
+      if (this.segs) this.buildSegs();
+      this.lastPhase = -1; this.render();
+    }
+    buildSegs() {
+      const s = this.scene; let prev = -1, start = 0; const segList = [];
+      for (let k = 0; k <= s.steps; k++) {
+        const p = k < s.steps ? s.phase(this.S, k) : -2;
+        if (p !== prev) { if (prev >= 0) segList.push([prev, start, k]); prev = p; start = k; }
+      }
+      this.segs.innerHTML = "";
+      segList.forEach(([p, a, b]) => {
+        const seg = el("span", "ink-seg p" + (p % 4), `<i>${s.phases[p].name}</i>`);
+        seg.style.width = (100 * (b - a) / s.steps) + "%";
+        this.segs.append(seg);
+      });
+      this.segList = segList;
+      if (this.range) this.range.max = s.steps - 1;
+    }
+    buildControls() {
+      const s = this.scene;
+      if (!s.params && !s.pointer) return null;
+      const box = el("div", "ink-controls"); this.ctl = {};
+      (s.params || []).forEach((p) => {
+        const lab = el("label", "ink-param");
+        const fmt = p.fmt || ((v) => v);
+        const out = el("output", "", String(fmt(this.S.params[p.id])));
+        const inp = el("input");
+        Object.assign(inp, { type: "range", min: p.min, max: p.max, step: p.step || 1, value: this.S.params[p.id] });
+        inp.setAttribute("aria-label", p.label);
+        inp.oninput = () => { this.S.params[p.id] = +inp.value; out.textContent = String(fmt(+inp.value)); this.recompute(p.reinit); };
+        lab.append(el("span", "", p.label), inp, out);
+        box.append(lab);
+        this.ctl[p.id] = [inp, out];
+      });
+      const reset = el("button", "ink-btn", "Reset");
+      reset.title = "Reset the data and the sliders";
+      reset.onclick = () => { this.S = this.fresh(); (s.params || []).forEach((p) => { const [i, o] = this.ctl[p.id]; i.value = p.value; o.textContent = String((p.fmt || ((v) => v))(p.value)); }); this.d = 0; this.recompute(false); };
+      box.append(reset);
+      if (s.hint) box.append(el("span", "ink-hint", s.hint));
+      return box;
+    }
+    bindPointer() {
+      const s = this.scene; if (!s.pointer) return;
+      const c = this.canvas; let down = false;
+      c.style.cursor = "crosshair"; c.style.touchAction = "none";
+      const at = (e) => { const r = c.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / this.cw), Math.floor((e.clientY - r.top) / this.lh)]; };
+      const send = (e, type) => {
+        const [gx, gy] = at(e), r = s.pointer(this.S, gx, gy, type);
+        if (r === "compute") this.recompute(false); else if (r) this.render();
+      };
+      c.addEventListener("pointerdown", (e) => { down = true; c.setPointerCapture(e.pointerId); this.pause(); send(e, "down"); });
+      c.addEventListener("pointermove", (e) => send(e, down ? "drag" : "hover"));
+      c.addEventListener("pointerup", (e) => { down = false; send(e, "up"); });
+    }
     build() {
       const s = this.scene, h = this.host;
       h.innerHTML = "";
@@ -126,18 +198,7 @@
         // timeline: coloured phase segments + scrubber
         const tl = el("div", "ink-timeline");
         this.segs = el("div", "ink-segs");
-        let prev = -1, start = 0;
-        const segList = [];
-        for (let k = 0; k <= s.steps; k++) {
-          const p = k < s.steps ? s.phase(this.S, k) : -2;
-          if (p !== prev) { if (prev >= 0) segList.push([prev, start, k]); prev = p; start = k; }
-        }
-        segList.forEach(([p, a, b]) => {
-          const seg = el("span", "ink-seg p" + (p % 4), `<i>${s.phases[p].name}</i>`);
-          seg.style.width = (100 * (b - a) / s.steps) + "%";
-          this.segs.append(seg);
-        });
-        this.segList = segList;
+        this.buildSegs();
         this.range = el("input", "ink-range");
         Object.assign(this.range, { type: "range", min: 0, max: s.steps - 1, step: 1, value: 0 });
         this.range.setAttribute("aria-label", "Scrub through the animation");
@@ -146,7 +207,8 @@
         const foot = el("div", "ink-foot",
           `<span>Sheet: ${s.id}</span><span>Driver: step k of ${s.steps}</span>` +
           (s.link ? `<a href="${Player.base}${s.link}">Open the lesson &rarr;</a>` : `<span>Lesson coming soon</span>`));
-        h.append(head, body, tr, tl, foot);
+        const ctl = this.buildControls();
+        h.append(head, body, tr, ...(ctl ? [ctl] : []), tl, foot);
         document.addEventListener("keydown", (e) => {
           if (!this.visible || /input|textarea/i.test(document.activeElement.tagName)) return;
           if (e.key === " ") { e.preventDefault(); this.playing ? this.pause() : this.play(); }
@@ -159,6 +221,7 @@
       this.canvas.setAttribute("role", "img");
       this.canvas.setAttribute("aria-label", s.title);
       this.stage.append(this.canvas);
+      this.bindPointer();
     }
     nextPhase() {
       const p = this.scene.phase(this.S, this.k);

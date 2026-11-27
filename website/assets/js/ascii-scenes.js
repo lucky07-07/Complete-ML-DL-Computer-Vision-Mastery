@@ -348,39 +348,52 @@
   // ======================================================= MACHINE LEARNING
   R({
     id: "linear-regression", group: "Machine Learning", title: "Linear regression learns a line",
-    link: "02_Machine_Learning/02_Supervised_Learning/", steps: 50, rate: 6,
+    link: "11_Algorithm_Atlas/01_Machine_Learning/linear_regression/", steps: 50, rate: 6,
+    hint: "click the grid to add a data point",
+    params: [{ id: "lr", label: "learning rate", min: 0.1, max: 1.6, step: 0.1, value: 0.5, fmt: (v) => (+v).toFixed(1) }],
     phases: [
       { name: "Guess", text: "Start with a flat line, a bad guess. Each dotted gap is one <b>error</b>: the distance between the line and a real point." },
       { name: "Learn", text: "Every epoch (one pass over the data), gradient descent tilts and shifts the line a little in the direction that makes the <b>mean squared error</b> smaller." },
-      { name: "Settle", text: "The changes become tiny: the line sits at the bottom of the error bowl. The error is not zero, because real data is noisy. This is linear regression, the simplest ML model." },
+      { name: "Settle", text: "The changes are now tiny: the line sits at the bottom of the error bowl. The error is not zero, because real data is noisy." },
+      { name: "Overshoot", text: "The <b>learning rate</b> is too big: every step jumps past the bottom of the error bowl and lands higher up. The error grows instead of shrinking. Lower the slider." },
     ],
-    phase: byRanges([0, 4, 25]),
+    phase(S, k) {
+      if (k === 0) return 0;
+      if (S.div && k >= 3) return 3;
+      return Math.abs(S.hist[k][2] - S.hist[k - 1][2]) < 0.002 * S.hist[0][2] ? 2 : 1;
+    },
     init(S, r) {
       S.x = Array.from({ length: 22 }, () => 0.05 + r() * 0.9);
       S.y = S.x.map((x) => clamp(0.15 + 0.65 * x + r.normal() * 0.07, 0.02, 0.98));
+    },
+    compute(S) {
       let w = 0, b = 0.5; S.hist = [];
-      const n = S.x.length;
+      const n = S.x.length, lr = S.params.lr;
       for (let e = 0; e < 50; e++) {
         let mse = 0; S.x.forEach((x, i) => { mse += (w * x + b - S.y[i]) ** 2; });
         S.hist.push([w, b, mse / n]);
         let dw = 0, db = 0; S.x.forEach((x, i) => { const e2 = w * x + b - S.y[i]; dw += 2 * e2 * x / n; db += 2 * e2 / n; });
-        w -= 0.5 * dw; b -= 0.5 * db;
+        w -= lr * dw; b -= lr * db;
       }
+      S.div = S.hist[49][2] > S.hist[0][2];
     },
-    readouts(S, k) { const [w, b, m] = S.hist[k]; return [["epoch", k], ["slope w", f2(w)], ["intercept b", f2(b)], ["MSE", m.toFixed(4)]]; },
+    pointer(S, gx, gy, t) {
+      if (t !== "down" || gx < 5 || gx > 60 || gy < 1 || gy > 19) return false;
+      S.x.push((gx - 4) / 56); S.y.push((19 - gy) / 18); return "compute";
+    },
+    readouts(S, k) { const [w, b, m] = S.hist[k]; return [["epoch", k], ["slope w", f2(w)], ["intercept b", f2(b)], ["MSE", m < 1000 ? m.toFixed(4) : m.toExponential(2)]]; },
     render(g, S, k) {
       const F = frame(4, 1, 60, 19, 0, 1, 0, 1); F.axes(g);
       const [w, b] = S.hist[k];
-      S.x.forEach((x, i) => { const y0 = F.Y(S.y[i]), y1 = F.Y(w * x + b); g.line(F.X(x), y0, F.X(x), y1, ":", 2); });
+      S.x.forEach((x, i) => { const y0 = F.Y(S.y[i]), y1 = clamp(F.Y(w * x + b), -1, 23); g.line(F.X(x), y0, F.X(x), y1, ":", 2); });
       for (let gx = 4; gx <= 60; gx++) { const x = (gx - 4) / 56; const y = F.Y(w * x + b); if (y >= 1 && y <= 19) g.set(gx, y, "-", 3); }
       S.x.forEach((x, i) => g.set(F.X(x), F.Y(S.y[i]), "o", 1));
       g.text(6, 20, "x: input", 2); g.text(46, 1, "y = w x + b", 3);
     },
   });
-
   R({
     id: "logistic-regression", group: "Machine Learning", title: "Logistic regression draws a boundary",
-    link: "02_Machine_Learning/02_Supervised_Learning/", steps: 60, rate: 6,
+    link: "11_Algorithm_Atlas/01_Machine_Learning/logistic_regression/", steps: 60, rate: 6,
     phases: [
       { name: "Random line", text: "Two classes: <code>o</code> and <code>x</code>. The model computes a score <code>w&middot;x + b</code> for every point and squashes it with the <b>sigmoid</b> into a probability between 0 and 1. The dotted area is where it says \"x\" (probability &gt; 0.5)." },
       { name: "Push apart", text: "Gradient descent on the <b>log loss</b> turns and shifts the boundary (<code>:</code>) so that more points end up on their own side, and pushes probabilities towards 0 or 1." },
@@ -415,21 +428,26 @@
 
   R({
     id: "k-means", group: "Machine Learning", title: "K-Means finds groups without labels",
-    link: "02_Machine_Learning/03_Unsupervised_Learning/", seed: 11, steps: 1, rate: 2.5,
+    link: "11_Algorithm_Atlas/01_Machine_Learning/k_means/", seed: 11, steps: 1, rate: 2.5,
+    hint: "click the grid to add a point",
+    params: [{ id: "K", label: "K (number of groups)", min: 2, max: 5, value: 3 }],
     phases: [
-      { name: "Assign", text: "Nobody told the computer the groups. K-Means drops 3 centres (<code>A B C</code>) and gives every point to its <b>nearest</b> centre. The symbol on each point shows which centre owns it." },
+      { name: "Assign", text: "Nobody told the computer the groups. K-Means drops K centres (<code>A B C ...</code>) and gives every point to its <b>nearest</b> centre." },
       { name: "Update", text: "Each centre moves to the <b>average position</b> of the points it owns. Then we assign again. Assign, update, repeat." },
-      { name: "Converged", text: "Nothing changes any more: the groups are found. The <b>inertia</b> (total squared distance from points to their centre) only ever goes down. The result can depend on where the centres started." },
+      { name: "Converged", text: "Nothing changes any more. The <b>inertia</b> (total squared distance from points to their centre) never goes up along the way. Try other K: the algorithm always returns K groups, even when that is the wrong number." },
     ],
     init(S, r) {
       const blobs = [[0.2, 0.3], [0.75, 0.25], [0.5, 0.78]];
       S.pts = []; blobs.forEach(([cx, cy]) => { for (let i = 0; i < 18; i++) S.pts.push([clamp(cx + r.normal() * 0.08, 0, 1), clamp(cy + r.normal() * 0.09, 0, 1)]); });
-      let C = [[0.1, 0.9], [0.15, 0.8], [0.9, 0.9]], lab = S.pts.map(() => -1);
+    },
+    compute(S) {
+      const K = S.params.K, idx = [...Array(K).keys()];
+      let C = [[0.1, 0.9], [0.15, 0.8], [0.9, 0.9], [0.5, 0.1], [0.95, 0.5]].slice(0, K), lab = S.pts.map(() => -1);
       const d2 = (p, c) => (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2;
       const inertia = () => S.pts.reduce((s, p, i) => s + (lab[i] < 0 ? 0 : d2(p, C[lab[i]])), 0);
       S.st = [{ C: C.map((c) => c.slice()), lab: lab.slice(), kind: 0, inr: null }];
-      for (let it = 0; it < 12; it++) {
-        const nl = S.pts.map((p) => [0, 1, 2].reduce((bi, j) => (d2(p, C[j]) < d2(p, C[bi]) ? j : bi), 0));
+      for (let it = 0; it < 20; it++) {
+        const nl = S.pts.map((p) => idx.reduce((bi, j) => (d2(p, C[j]) < d2(p, C[bi]) ? j : bi), 0));
         const changed = nl.some((v, i) => v !== lab[i]); lab = nl;
         S.st.push({ C: C.map((c) => c.slice()), lab: lab.slice(), kind: 0, inr: inertia(), it });
         if (!changed) break;
@@ -439,20 +457,20 @@
       for (let i = 0; i < 3; i++) S.st.push(Object.assign({}, S.st[S.st.length - 1], { kind: 2 }));
       this.steps = S.st.length;
     },
+    pointer(S, gx, gy, t) { if (t !== "down") return false; S.pts.push([clamp((gx - 3) / 58, 0, 1), clamp(1 - (gy - 1) / 19, 0, 1)]); return "compute"; },
     phase: (S, k) => S.st[k].kind,
-    readouts(S, k) { const s = S.st[k]; return [["iteration", s.it == null ? 0 : s.it + 1], ["inertia", s.inr == null ? "-" : s.inr.toFixed(3)]]; },
+    readouts(S, k) { const s = S.st[k]; return [["K", S.params.K], ["iteration", s.it == null ? 0 : s.it + 1], ["inertia", s.inr == null ? "-" : s.inr.toFixed(3)], ["points", S.pts.length]]; },
     render(g, S, k, f) {
       const s = S.st[k], nx = S.st[Math.min(k + 1, S.st.length - 1)];
-      const X = (x) => 3 + x * 58, Y = (y) => 1 + (1 - y) * 19, sym = ["o", "x", "+"], ink = [3, 4, 5];
+      const X = (x) => 3 + x * 58, Y = (y) => 1 + (1 - y) * 19, sym = ["o", "x", "+", "*", "#"], ink = [3, 4, 5, 1, 3];
       S.pts.forEach((p, i) => g.set(X(p[0]), Y(p[1]), s.lab[i] < 0 ? "." : sym[s.lab[i]], s.lab[i] < 0 ? 2 : ink[s.lab[i]]));
       s.C.forEach((c, j) => {
         const t = nx.kind === 1 && s.kind === 0 ? f : 0;
         const x = X(lerp(c[0], nx.C[j][0], t)), y = Y(lerp(c[1], nx.C[j][1], t));
-        g.text(x - 1, y, "[" + "ABC"[j] + "]", ink[j]);
+        g.text(x - 1, y, "[" + "ABCDE"[j] + "]", ink[j]);
       });
     },
   });
-
   R({
     id: "overfitting", group: "Machine Learning", title: "Underfitting, good fit, overfitting",
     link: "02_Machine_Learning/01_Fundamentals/", seed: 3, steps: 72, rate: 8,
