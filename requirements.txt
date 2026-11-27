@@ -1,0 +1,36 @@
+# Complete ML, DL & Computer Vision Mastery - Python dependencies
+# Tested with Python 3.13. Python 3.10+ should work.
+# Install: pip install -r requirements.txt
+
+# --- Phase 0: maths, Python, notebooks -----------------------------------
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.18
+scipy>=1.11
+jupyterlab>=4.0
+ipykernel>=6.25
+nbformat>=5.9
+nbconvert>=7.10
+
+# --- Phase 1: classical machine learning ---------------------------------
+scikit-learn>=1.4
+xgboost>=2.0
+lightgbm>=4.1
+catboost>=1.2
+umap-learn>=0.5
+mlxtend>=0.23          # association rule mining
+
+# --- Phase 2-3: deep learning and computer vision ------------------------
+# This installs the default PyTorch build. For a CUDA build, first install
+# torch/torchvision using the command from https://pytorch.org/get-started/locally/
+torch>=2.2
+torchvision>=0.17
+opencv-python>=4.9
+pillow>=10.0
+tqdm>=4.66
+
+# --- Phase 4 and advanced projects (install when you reach them) ---------
+# transformers, timm, ultralytics, open_clip_torch, gymnasium
+# These are listed in the lessons that use them, with exact install notes.

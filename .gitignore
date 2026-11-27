@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Datasets and model weights are downloaded by the lessons, never committed
+data/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+runs/
+wandb/
+mlruns/
+
+# Secrets
+.env
+*.key
+secrets*
+
+# Editors / OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
