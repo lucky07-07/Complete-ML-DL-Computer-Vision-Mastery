@@ -614,7 +614,8 @@
   // ========================================================== DEEP LEARNING
   R({
     id: "neural-network", group: "Deep Learning", title: "A neural network: forward pass and backprop",
-    link: "03_Deep_Learning/01_Neural_Networks/", seed: 9, steps: 84, rate: 9,
+    link: "11_Algorithm_Atlas/02_Deep_Learning/neural_network/", seed: 9, steps: 84, rate: 9,
+    params: [{ id: "x0", label: "first input", min: 0, max: 1, step: 0.1, value: 0.9, fmt: (v) => (+v).toFixed(1), reinit: true }],
     phases: [
       { name: "Input", text: "Three input numbers enter on the left (for example: size, age, distance). Each circle is a <b>neuron</b>; its symbol shows how strongly it is switched on." },
       { name: "Forward pass", text: "Each neuron takes a <b>weighted sum</b> of the previous layer, adds a bias, and applies an <b>activation</b> (here ReLU: keep positives, zero out negatives). Signals flow left to right, layer by layer." },
@@ -626,7 +627,7 @@
       S.L = [3, 5, 5, 2];
       S.W = S.L.slice(1).map((n, l) => Array.from({ length: n }, () => Array.from({ length: S.L[l] }, () => r.normal() * 0.8)));
       S.B = S.L.slice(1).map((n) => Array.from({ length: n }, () => r.normal() * 0.1));
-      const x = [0.9, 0.2, 0.6]; S.act = [x];
+      const x = [S.params.x0, 0.2, 0.6]; S.act = [x];
       for (let l = 0; l < 3; l++) {
         const z = S.W[l].map((row, i) => row.reduce((s, w, j) => s + w * S.act[l][j], S.B[l][i]));
         S.act.push(l < 2 ? z.map((v) => Math.max(0, v)) : z);
@@ -638,7 +639,7 @@
     },
     readouts(S, k) {
       const shown = k >= 42;
-      return [["input", "[0.90, 0.20, 0.60]"], ["P(class 0)", shown ? S.prob[0].toFixed(3) : "-"], ["P(class 1)", shown ? S.prob[1].toFixed(3) : "-"], ["correct class", "1"], ["loss", shown ? S.loss.toFixed(3) : "-"]];
+      return [["input", `[${S.params.x0.toFixed(2)}, 0.20, 0.60]`], ["P(class 0)", shown ? S.prob[0].toFixed(3) : "-"], ["P(class 1)", shown ? S.prob[1].toFixed(3) : "-"], ["correct class", "1"], ["loss", shown ? S.loss.toFixed(3) : "-"]];
     },
     render(g, S, k, f) {
       const P = S.pos;
@@ -662,18 +663,30 @@
     },
   });
 
+  const KERNELS = [
+    ["Sobel-x", [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]],
+    ["Sobel-y", [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]],
+    ["blur", [[1, 1, 1], [1, 1, 1], [1, 1, 1]]],
+    ["sharpen", [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]],
+  ];
   R({
     id: "convolution", group: "Deep Learning", title: "Convolution: a 3x3 filter slides over an image",
-    link: "03_Deep_Learning/06_CNN/", steps: 82, rate: 8,
+    link: "11_Algorithm_Atlas/02_Deep_Learning/cnn/", steps: 82, rate: 8,
+    params: [{ id: "kern", label: "kernel", min: 0, max: 3, value: 0, fmt: (v) => KERNELS[v][0] }],
     phases: [
       { name: "Slide", text: "The 3&times;3 <b>kernel</b> (bottom left) is laid on a patch of the image (blue). Multiply the 9 pairs of numbers and add them up: that one sum becomes one pixel of the <b>feature map</b> on the right. Then slide one step and repeat." },
-      { name: "Feature map", text: "This kernel (Sobel-x) gives big positive values where the image goes dark&rarr;bright left-to-right, big negative values on bright&rarr;dark, and 0 on flat areas. So it is a <b>vertical edge detector</b>. A CNN <i>learns</i> its kernel numbers instead of being given them." },
+      { name: "Feature map: vertical edges", text: "Sobel-x gives big positive values where the image goes dark&rarr;bright left-to-right, big negative values on bright&rarr;dark, and 0 on flat areas: a <b>vertical edge detector</b>. A CNN <i>learns</i> its kernel numbers instead of being given them." },
+      { name: "Feature map: horizontal edges", text: "Sobel-y is Sobel-x turned on its side, so it lights up the <b>top and bottom</b> edges and ignores the left and right ones. Same sliding, different numbers, different feature." },
+      { name: "Feature map: blur", text: "All nine weights are 1, so each output is the sum of a 3&times;3 patch (divide by 9 for the average). Flat areas give 9 or 0 and edges give values in between: the picture gets <b>smoothed</b>." },
+      { name: "Feature map: sharpen", text: "Centre 5, the four neighbours &minus;1: flat areas keep their value (1 or 0) but pixels next to a change are pushed further apart (2, 3 and &minus;1), so edges look <b>sharper</b>." },
     ],
-    phase: byRanges([0, 70]),
+    phase: (S, k) => (k < 70 ? 0 : 1 + S.params.kern),
     init(S) {
       S.h = 9; S.w = 12;
       S.img = Array.from({ length: 9 }, (_, y) => Array.from({ length: 12 }, (_, x) => (x >= 3 && x <= 8 && y >= 2 && y <= 6 ? 1 : 0)));
-      S.K = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]];
+    },
+    compute(S) {
+      S.K = KERNELS[S.params.kern][1];
       S.out = Array.from({ length: 7 }, (_, y) => Array.from({ length: 10 }, (_, x) => { let s = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) s += S.K[i][j] * S.img[y + i][x + j]; return s; }));
     },
     readouts(S, k) {
@@ -692,28 +705,31 @@
         const v = S.out[y][x], s = v === 0 ? " 0" : (v > 0 ? "+" : "") + v;
         g.text(OX + x * 3, Y0 + 1 + y, s.padStart(2), idx === i && k < 70 ? 3 : v > 0 ? 4 : v < 0 ? 5 : 2);
       }
-      g.text(X0, 13, "kernel (Sobel-x)", 2);
+      g.text(X0, 13, "kernel (" + KERNELS[S.params.kern][0] + ")", 2);
       S.K.forEach((row, y) => g.text(X0, 14 + y, row.map((v) => String(v).padStart(3)).join(""), 3));
       if (k < 70) g.text(OX, 13, `out[${r}][${c}] = ${S.out[r][c]}`, 3);
-      g.text(OX, 15, "+ dark->bright edge", 4); g.text(OX, 16, "- bright->dark edge", 5); g.text(OX, 17, "0 flat area", 2);
+      g.text(OX, 15, "+ positive", 4); g.text(OX, 16, "- negative", 5); g.text(OX, 17, "0 zero", 2);
     },
   });
 
   R({
     id: "attention", group: "Deep Learning", title: "Self-attention: each word looks at every word",
-    link: "03_Deep_Learning/11_Transformers/", steps: 72, rate: 6,
+    link: "11_Algorithm_Atlas/02_Deep_Learning/transformer/", steps: 72, rate: 6,
+    params: [{ id: "sharp", label: "score scale", min: 0.5, max: 8, step: 0.5, value: 3, fmt: (v) => (+v).toFixed(1) }],
     phases: [
       { name: "Scores", text: "Each word is a vector. For the blue word (the <b>query</b>), we take a dot product with every word's vector (the <b>keys</b>): a bigger number means more similar." },
-      { name: "Softmax", text: "Softmax turns the scores in a row into weights that are positive and add up to 1. The new vector for the word is the weighted average of all the words' vectors. That is <code>softmax(QK&#7488;/&radic;d)V</code>." },
+      { name: "Softmax", text: "Softmax turns the scores in a row into weights that are positive and add up to 1. The new vector for the word is the weighted average of all the words' vectors. That is <code>softmax(QK&#7488;/&radic;d)V</code>. Raise the score scale and each word focuses on fewer words; lower it and the weights spread out evenly." },
     ],
     phase(S, k) { return k % 12 < 6 ? 0 : 1; },
     init(S) {
       S.tok = ["the", "cat", "sat", "on", "the", "mat"];
+    },
+    compute(S) {
       // small hand-made embeddings: [animal/object, function word, action, place]
       const E = { the: [0, 1, 0, 0.1], cat: [1, 0, 0.2, 0.3], sat: [0.2, 0, 1, 0.2], on: [0, 0.8, 0.2, 0.6], mat: [0.8, 0, 0, 0.9] };
       S.X = S.tok.map((t) => E[t]);
       const d = 4;
-      S.score = S.X.map((q) => S.X.map((kk) => q.reduce((s, v, i) => s + v * kk[i], 0) / Math.sqrt(d) * 3));
+      S.score = S.X.map((q) => S.X.map((kk) => q.reduce((s, v, i) => s + v * kk[i], 0) / Math.sqrt(d) * S.params.sharp));
       S.wt = S.score.map((row) => { const m = Math.max(...row), e = row.map((v) => Math.exp(v - m)), s = e.reduce((a, b) => a + b); return e.map((v) => v / s); });
     },
     readouts(S, k) {
@@ -727,19 +743,19 @@
       for (let i = 0; i <= q; i++) for (let j = 0; j < 6; j++) {
         const cur = i === q, v = cur && !soft ? S.score[i][j] : S.wt[i][j];
         const shown = cur && !soft ? v.toFixed(2) : v.toFixed(2);
-        const vv = cur && !soft ? v / 3 : v;
+        const vv = cur && !soft ? v / (S.params.sharp * 1.2) : v;
         const bar = " .:-=+*#%@"[Math.max(0, Math.min(9, Math.round(vv * 9)))];
         g.text(X0 + j * cw, Y0 + i * 2, bar + bar + " " + shown.replace(/^0/, ""), cur ? 3 : 2);
       }
       g.text(1, 16, soft ? "row = softmax weights (sum to 1)" : "row = raw dot-product scores", 3);
-      g.text(1, 18, "embeddings here are hand-made for clarity;", 2);
+      g.text(1, 18, "embeddings here are hand-made for clarity, and scaled by " + S.params.sharp + ";", 2);
       g.text(1, 19, "a trained model learns its own", 2);
     },
   });
 
   R({
     id: "diffusion", group: "Deep Learning", title: "Diffusion: from picture to noise and back",
-    link: "03_Deep_Learning/10_Diffusion_Models/", seed: 2, steps: 100, rate: 10,
+    link: "11_Algorithm_Atlas/02_Deep_Learning/diffusion/", seed: 2, steps: 100, rate: 10,
     phases: [
       { name: "Add noise", text: "The <b>forward process</b> mixes the picture with random noise, a little more at every step <code>t</code>: <code>x_t = &radic;&#257;_t &middot; picture + &radic;(1&minus;&#257;_t) &middot; noise</code>. At the end only noise is left. This part needs no learning." },
       { name: "Remove noise", text: "The <b>reverse process</b> goes back from pure noise to a picture. A trained network predicts the noise at each step so it can be subtracted. Here we replay the exact formula backwards to show the path; a real model has to <i>learn</i> it, and can then start from brand-new noise to create new images." },

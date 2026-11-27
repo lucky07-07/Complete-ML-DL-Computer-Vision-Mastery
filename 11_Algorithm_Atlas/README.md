@@ -17,4 +17,19 @@ One page per algorithm: what it does, how, the formula, and a visual you can pla
 | [K-Means](01_Machine_Learning/k_means/README.md) | Unsupervised | K centres, assign and average, repeat |
 | [PCA](01_Machine_Learning/pca/README.md) | Unsupervised | Keep the directions with the most spread |
 
-**Next batches:** deep learning (perceptron to transformers), computer vision (convolution to detection), and training techniques (regularisation, cross-validation, optimisers).
+## Deep Learning
+
+| Algorithm | Family | In one line |
+|---|---|---|
+| [Perceptron](02_Deep_Learning/perceptron/README.md) | Supervised | One neuron; move the line after each mistake |
+| [Neural Network (MLP)](02_Deep_Learning/neural_network/README.md) | Supervised | Layers of weighted sums + bends, trained by backprop |
+| [Activation Functions](02_Deep_Learning/activation_functions/README.md) | Building block | The bend that makes depth useful |
+| [Optimizers](02_Deep_Learning/optimizers/README.md) | Training | SGD, Momentum, Adam: gradient → update |
+| [CNN](02_Deep_Learning/cnn/README.md) | Supervised | Small learned filters slide over the image |
+| [RNN](02_Deep_Learning/rnn/README.md) | Supervised | Reads a sequence step by step with a memory |
+| [LSTM](02_Deep_Learning/lstm/README.md) | Supervised | RNN plus gates and a memory lane |
+| [Autoencoder](02_Deep_Learning/autoencoder/README.md) | Unsupervised | Squeeze to a few numbers, then rebuild |
+| [Transformer](02_Deep_Learning/transformer/README.md) | Supervised / self-supervised | Every token attends to every token |
+| [Diffusion Model](02_Deep_Learning/diffusion/README.md) | Generative | Learn to remove noise, then create from noise |
+
+**Next batches:** computer vision (detection to segmentation) and training techniques (regularisation, cross-validation).
