@@ -55,6 +55,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 ## Phase 1 - Machine Learning
 
 **Fundamentals**
+
 - [ ] AI vs ML vs DL
 - [ ] How machines learn; traditional programming vs ML
 - [ ] Features and labels
@@ -65,6 +66,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] Bias-variance trade-off
 
 **Supervised learning**
+
 - [ ] Linear Regression
 - [ ] Multiple Linear Regression
 - [ ] Polynomial Regression
@@ -82,6 +84,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] CatBoost
 
 **Model evaluation**
+
 - [ ] Confusion matrix (TP, TN, FP, FN)
 - [ ] Accuracy, precision, recall, F1
 - [ ] Macro and weighted F1
@@ -93,6 +96,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] Class imbalance
 
 **Unsupervised learning**
+
 - [ ] K-Means
 - [ ] Hierarchical clustering
 - [ ] DBSCAN
@@ -104,6 +108,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] Anomaly detection
 
 **Semi- and self-supervised learning**
+
 - [ ] Pseudo-labeling
 - [ ] Consistency regularization
 - [ ] Contrastive learning
@@ -114,6 +119,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] DINO and DINOv2
 
 **Reinforcement learning**
+
 - [ ] Agent, environment, state, action, reward
 - [ ] Policy and value function
 - [ ] Q-learning
@@ -156,6 +162,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 ## Phase 3 - Computer Vision
 
 **Image fundamentals**
+
 - [ ] Pixels, RGB and grayscale, resolution, channels, bit depth
 - [ ] Image tensors and normalisation
 - [ ] Resizing, cropping, rotation, interpolation
@@ -166,6 +173,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] Sobel and Canny edge detection
 
 **Traditional CV (OpenCV)**
+
 - [ ] Thresholding
 - [ ] Morphological operations
 - [ ] Contours
@@ -177,12 +185,14 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] Perspective transformation
 
 **CNNs**
+
 - [ ] Convolution, kernels, stride, padding
 - [ ] Feature maps, pooling, receptive fields
 - [ ] Flattening and fully connected layers
 - [ ] Tensor shapes through a full CNN
 
 **Architectures**
+
 - [ ] LeNet
 - [ ] AlexNet
 - [ ] VGG
@@ -194,12 +204,14 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] ConvNeXt
 
 **Image classification**
+
 - [ ] Binary, multiclass, multilabel
 - [ ] Transfer learning, fine-tuning, feature extraction
 - [ ] Data augmentation
 - [ ] Class imbalance in vision
 
 **Object detection**
+
 - [ ] Classification vs localisation vs detection
 - [ ] Bounding boxes and IoU
 - [ ] Non-Maximum Suppression
@@ -211,6 +223,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] DETR and RT-DETR
 
 **Segmentation**
+
 - [ ] Semantic, instance, panoptic
 - [ ] Masks, IoU, Dice, mean IoU
 - [ ] FCN
@@ -221,6 +234,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] SAM and SAM 2
 
 **Vision Transformers**
+
 - [ ] Why Transformers entered vision
 - [ ] Patch and positional embeddings
 - [ ] Self-attention and multi-head attention on images
@@ -232,6 +246,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] SigLIP
 
 **Video and advanced CV**
+
 - [ ] Video understanding and action recognition
 - [ ] Self-supervised vision
 - [ ] Zero-shot and few-shot learning
@@ -266,6 +281,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 ## Projects
 
 **Beginner**
+
 - [ ] House Price Prediction
 - [ ] Student Performance Prediction
 - [ ] Spam Detection
@@ -274,6 +290,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] Image Classification
 
 **Intermediate**
+
 - [ ] Face Mask Detection
 - [ ] Traffic Sign Recognition
 - [ ] Plant Disease Classification
@@ -283,6 +300,7 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 - [ ] Document Image Classification
 
 **Advanced**
+
 - [ ] Custom YOLO Object Detection
 - [ ] Medical Image Segmentation
 - [ ] Vision Transformer Classification

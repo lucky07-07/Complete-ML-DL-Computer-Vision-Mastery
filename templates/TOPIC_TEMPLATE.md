@@ -1,9 +1,9 @@
 # Topic Name
 
-> **Prerequisites:** links to earlier lessons
-> **Next:** link to the following lesson
-> **Time:** rough reading + notebook time
-> **Hardware:** "Any laptop" or exact GPU / RAM needs plus the CPU-friendly alternative
+> - **Prerequisites:** links to earlier lessons
+> - **Next:** link to the following lesson
+> - **Time:** rough reading + notebook time
+> - **Hardware:** "Any laptop" or exact GPU / RAM needs plus the CPU-friendly alternative
 
 ## 1. Simple Definition
 One or two sentences a 10th-grade student can understand. Define every technical word.
