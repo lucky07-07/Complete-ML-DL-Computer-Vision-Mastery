@@ -5,7 +5,7 @@ This is a personal learning course, but corrections are welcome. If you find a w
 ## Rules every lesson follows
 
 1. **Plain English first.** Explain the idea as if to a 10th-grade student before any formula. Define every technical word the first time it appears.
-2. **Use the template.** Every lesson uses the 16 sections in [templates/TOPIC_TEMPLATE.md](templates/TOPIC_TEMPLATE.md).
+2. **Use the template.** Every lesson uses the parts in [templates/TOPIC_TEMPLATE.md](templates/TOPIC_TEMPLATE.md).
 3. **Concepts before code, code before libraries.** Implement from scratch with NumPy first, then show the library version.
 4. **No invented numbers.** Every number in the notes must come from running the lesson's notebook, or from a cited source.
 5. **Cite primary sources.** Link the original paper (arXiv, conference proceedings) and the official code or documentation. Label methods as *established* or *experimental*.
@@ -17,7 +17,7 @@ This is a personal learning course, but corrections are welcome. If you find a w
 
 ```
 NN_Topic_Name/
-├── README.md              notes in the 16-section format
+├── README.md              notes in the lesson format
 ├── NN_topic_name.ipynb    notebook, executed, outputs kept
 └── images/                figures saved by the notebook
 ```

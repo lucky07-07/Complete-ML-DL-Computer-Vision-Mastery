@@ -1,60 +1,87 @@
 # Topic Name
 
 > - **Prerequisites:** links to earlier lessons
+> - **Notebook:** link to the lesson notebook
 > - **Next:** link to the following lesson
 > - **Time:** rough reading + notebook time
 > - **Hardware:** "Any laptop" or exact GPU / RAM needs plus the CPU-friendly alternative
 
-## 1. Simple Definition
-One or two sentences a 10th-grade student can understand. Define every technical word.
+Keep it short. Say each thing once: if a figure or the code already shows it, do not repeat it in prose.
 
-## 2. Why Do We Need It?
-The real problem this solves. What goes wrong without it?
+---
 
-## 3. Real-World Example
-An everyday situation that has the same shape as the idea.
+## The idea
 
-## 4. How Does It Work?
-Numbered steps. No formulas yet.
+Two or three plain sentences a 10th-grader can follow, then a "New words" box.
 
-## 5. Visual Explanation
-Diagrams (Mermaid / Matplotlib / SVG). Each figure gets a caption: "What to notice: ...".
+## Why it matters
 
-## 6. Mathematical Understanding
-- The formula.
-- A table explaining every symbol.
-- A fully solved numerical example, small enough to check by hand.
+Three bullets, each tied to machine learning.
 
-## 7. Python Implementation
-Runnable code. From scratch with NumPy first; library version second. Full version in the notebook.
+## Example
 
-## 8. Code Explanation
-Line-by-line walkthrough of the important lines.
+One everyday case, then "The ML version". Every number comes from the notebook.
 
-## 9. Practical Applications
-Where this is used in industry, with concrete examples.
+## Picture it
 
-## 10. Advantages and Limitations
-| Advantages | Limitations |
-|---|---|
+### Figure title
 
-## 11. Comparison
-Compare with related methods: when to pick which.
+`![what the figure shows](images/fig01_name.png)`
 
-## 12. Interview Questions and Answers
-- 5 beginner
-- 5 intermediate
-- 5 advanced
-- 3 scenario-based
+**What to notice:** one sentence.
 
-## 13. MCQs
-10 questions. Answers and explanations inside `<details>` so you can test yourself first.
+## The maths
 
-## 14. Practice Exercises
-Hands-on tasks, from easy to hard.
+Formulas with every symbol explained, then one solved example.
 
-## 15. Quick Revision
-One-screen summary for revising later.
+## In Python
 
-## 16. Further Reading
-Books, original papers (primary source links), official documentation.
+The core code (under 30 lines) with short comments. The notebook has the rest.
+
+## Interview questions
+
+### Beginner
+
+**Q1. Question?**
+One-paragraph answer.
+
+**Q2. Question?**
+Answer.
+
+### Intermediate
+
+**Q3.** / **Q4.**
+
+### Advanced
+
+**Q5.** / **Q6.**
+
+### Scenario-based
+
+**S1.** / **S2.**
+
+## Test yourself
+
+Try all six before opening the answers.
+
+**1.** Question?
+(a) ... (b) ... (c) ... (d) ...
+
+<details>
+<summary><b>Answers and explanations</b></summary>
+
+1. **(b) answer.** Why.
+
+</details>
+
+## Practice
+
+Five numbered exercises; give answers where they are numeric.
+
+## Quick revision
+
+The whole lesson in 6-10 bullets.
+
+## Further reading
+
+Three primary or official sources.

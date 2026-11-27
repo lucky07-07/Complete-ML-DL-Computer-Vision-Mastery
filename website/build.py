@@ -130,27 +130,28 @@ def md_inline(s: str) -> str:
     return s.replace("\n", " ")
 
 
-def section(text: str, num: int) -> str:
-    m = re.search(rf"^## {num}\. .+?$(.*?)(?=^## \d+\. |\Z)", text, re.M | re.S)
+def section(text: str, name: str) -> str:
+    """Body of the '## <name>' section (case-insensitive), up to the next '## ' heading."""
+    m = re.search(rf"^## {re.escape(name)}\s*$(.*?)(?=^## |\Z)", text, re.M | re.S | re.I)
     return m.group(1) if m else ""
 
 
 def parse_lesson(path: Path) -> dict | None:
     text = path.read_text(encoding="utf-8")
-    if "## 15. Quick Revision" not in text:
+    if not re.search(r"^## Quick revision\s*$", text, re.M | re.I):
         return None
     rel = path.parent.relative_to(OUT).as_posix()
     lesson = {"title": h1(text, rel), "url": rel + "/", "cards": [], "mcqs": [], "summary": ""}
     # flashcards from interview questions, tagged by level heading
     level = "Beginner"
-    for block in re.split(r"^### ", section(text, 12), flags=re.M):
+    for block in re.split(r"^### ", section(text, "Interview questions"), flags=re.M):
         head = block.split("\n", 1)[0].strip()
         if head in {"Beginner", "Intermediate", "Advanced", "Scenario-based"}:
             level = head
         for m in re.finditer(r"\*\*([QS]\d+)\. (.+?)\*\*\n(.+?)(?=\n\n|\Z)", block, re.S):
             lesson["cards"].append({"id": f"{rel}#{m.group(1)}", "level": level, "q": md_inline(m.group(2)), "a": md_inline(m.group(3))})
     # MCQs
-    mcq = section(text, 13)
+    mcq = section(text, "Test yourself")
     answers = {}
     det = re.search(r"<details>(.*?)</details>", mcq, re.S)
     if det:
@@ -162,7 +163,7 @@ def parse_lesson(path: Path) -> dict | None:
         if n in answers and len(opts) == 4:
             lesson["mcqs"].append({"q": md_inline(m.group(2)), "options": [md_inline(o[1]) for o in opts],
                                    "answer": "abcd".index(answers[n][0]), "why": answers[n][1]})
-    lesson["summary"] = section(text, 15).strip().strip("-").strip()
+    lesson["summary"] = section(text, "Quick revision").strip().strip("-").strip()
     return lesson
 
 

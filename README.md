@@ -16,26 +16,21 @@ A self-study course that goes from "what is a number to a computer?" all the way
 
 ## How the course is built
 
-Each lesson follows the same 16-part structure, so you always know where to look:
+Each lesson is short and follows the same order, so you always know where to look:
 
-| # | Section | What you get |
-|---|---------|--------------|
-| 1 | Simple Definition | One idea in everyday words |
-| 2 | Why Do We Need It? | The problem it solves |
-| 3 | Real-World Example | Something you have seen in real life |
-| 4 | How Does It Work? | Step-by-step mechanism |
-| 5 | Visual Explanation | Diagrams and plots that explain, not decorate |
-| 6 | Mathematical Understanding | Formulas with every symbol explained, plus a solved example |
-| 7 | Python Implementation | Runnable code, usually from scratch first |
-| 8 | Code Explanation | Line-by-line walkthrough |
-| 9 | Practical Applications | Where industry uses it |
-| 10 | Advantages and Limitations | Honest trade-offs |
-| 11 | Comparison | How it relates to similar methods |
-| 12 | Interview Questions | 5 beginner, 5 intermediate, 5 advanced, 3 scenario |
-| 13 | MCQs | 10 questions with answers and explanations |
-| 14 | Practice Exercises | Things to try yourself |
-| 15 | Quick Revision | One-page summary |
-| 16 | Further Reading | Books, papers, official docs |
+| Part | What you get |
+|---|---|
+| The idea | The concept in everyday words, with new words defined |
+| Why it matters | Three reasons, tied to ML |
+| Example | One real-life case, then the ML version |
+| Picture it | Figures from the notebook and a live visual |
+| The maths | Formulas with every symbol explained, plus a solved example |
+| In Python | Runnable code; the full notebook sits next to the notes |
+| Interview questions | 8 questions (beginner, intermediate, advanced, scenario) |
+| Test yourself | 6 MCQs with explained answers |
+| Practice | 5 things to try |
+| Quick revision | The whole lesson in a few bullets |
+| Further reading | 3 trusted sources |
 
 The blank template is in [templates/TOPIC_TEMPLATE.md](templates/TOPIC_TEMPLATE.md).
 
@@ -140,7 +135,7 @@ Each lesson lives in its own folder:
 
 ```
 00_Why_Mathematics/
-├── README.md           the notes (16 sections)
+├── README.md           the notes
 ├── 00_why_mathematics.ipynb   runnable notebook, outputs included
 └── images/             figures produced by the notebook
 ```
