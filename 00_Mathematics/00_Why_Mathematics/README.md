@@ -2,7 +2,7 @@
 
 > - **Prerequisites:** school arithmetic (adding, multiplying, squaring a number). Nothing else.
 > - **Notebook:** [00_why_mathematics.ipynb](00_why_mathematics.ipynb)
-> - **Next:** [Algebra](../01_Algebra/README.md)
+> - **Next:** [Algebra, lesson 01 - Variables, expressions and functions](../01_Algebra/01_Variables_and_Functions/README.md)
 > - **Time:** about 60 minutes of reading plus 20 minutes in the notebook
 > - **Hardware:** any laptop; the notebook runs in a few seconds
 
@@ -543,4 +543,4 @@ Try all ten before opening the answers.
 
 ---
 
-[Back to Mathematics](../README.md) · [Course home](../../README.md) · Next: [Algebra](../01_Algebra/README.md)
+[Back to Mathematics](../README.md) · [Course home](../../README.md) · Next: [Algebra, lesson 01](../01_Algebra/01_Variables_and_Functions/README.md)

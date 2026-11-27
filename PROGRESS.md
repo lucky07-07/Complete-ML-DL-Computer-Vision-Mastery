@@ -11,11 +11,11 @@ Tick a box (`- [x]`) when you have read the notes, run the notebook, answered th
 | Done | Topic | Content |
 |:----:|-------|---------|
 | [ ] | [00 - What is mathematics, and why does a computer need it?](00_Mathematics/00_Why_Mathematics/README.md) | Available |
-| [ ] | Basic algebra | Planned |
-| [ ] | Variables and functions | Planned |
-| [ ] | Linear equations | Planned |
-| [ ] | Graphs and coordinate systems | Planned |
-| [ ] | Exponents and logarithms | Planned |
+| [ ] | [01 - Variables, expressions and functions](00_Mathematics/01_Algebra/01_Variables_and_Functions/README.md) (includes basic algebra) | Available |
+| [ ] | [02 - Linear equations and systems](00_Mathematics/01_Algebra/02_Linear_Equations/README.md) | Available |
+| [ ] | [03 - Graphs, coordinates and distance](00_Mathematics/01_Algebra/03_Graphs_and_Coordinates/README.md) | Available |
+| [ ] | [04 - Exponents and logarithms](00_Mathematics/01_Algebra/04_Exponents_and_Logarithms/README.md) | Available |
+| [ ] | [Algebra chapter quiz](08_Quizzes_and_Assessments/01_Chapter_Quizzes/00_Mathematics_01_Algebra_Quiz.md) | Available |
 | [ ] | Probability | Planned |
 | [ ] | Conditional probability | Planned |
 | [ ] | Bayes' theorem | Planned |

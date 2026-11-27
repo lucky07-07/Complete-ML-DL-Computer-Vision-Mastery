@@ -5,7 +5,7 @@ The maths every later chapter stands on. Start with lesson 00, which explains wh
 ## Contents (in study order)
 
 - [x] [00 - What is mathematics, and why does a computer need it to learn?](00_Why_Mathematics/README.md)
-- [ ] 01 - Algebra: variables, functions, linear equations, graphs, exponents and logarithms
+- [x] [01 - Algebra](01_Algebra/README.md): variables, functions, linear equations, graphs, exponents and logarithms (4 lessons + quiz)
 - [ ] 02 - Probability & Statistics: probability, conditional probability, Bayes' theorem, mean/median/mode, variance, distributions, permutations & combinations
 - [ ] 03 - Linear Algebra: vectors, matrices, matrix multiplication, dot products, eigenvalues & eigenvectors
 - [ ] 04 - Calculus: derivatives, partial derivatives, gradients, chain rule
