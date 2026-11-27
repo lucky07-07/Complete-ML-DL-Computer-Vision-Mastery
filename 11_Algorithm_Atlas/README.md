@@ -32,4 +32,19 @@ One page per algorithm: what it does, how, the formula, and a visual you can pla
 | [Transformer](02_Deep_Learning/transformer/README.md) | Supervised / self-supervised | Every token attends to every token |
 | [Diffusion Model](02_Deep_Learning/diffusion/README.md) | Generative | Learn to remove noise, then create from noise |
 
-**Next batches:** computer vision (detection to segmentation) and training techniques (regularisation, cross-validation).
+## Computer Vision
+
+| Algorithm | Family | In one line |
+|---|---|---|
+| [Thresholding (Otsu)](03_Computer_Vision/thresholding/README.md) | Classical | One automatic brightness cut-off |
+| [Histogram Equalization](03_Computer_Vision/histogram_equalization/README.md) | Classical | Spread the greys over the full range |
+| [Edge Detection](03_Computer_Vision/edge_detection/README.md) | Classical | Where brightness changes fast |
+| [Harris Corners](03_Computer_Vision/harris_corners/README.md) | Classical | Brightness changes in two directions |
+| [Hough Transform](03_Computer_Vision/hough_transform/README.md) | Classical | Edge pixels vote for lines |
+| [Object Detection and IoU](03_Computer_Vision/object_detection/README.md) | Supervised | Labelled boxes, judged by overlap |
+| [Non-Maximum Suppression](03_Computer_Vision/nms/README.md) | Post-processing | One box per object |
+| [Segmentation](03_Computer_Vision/segmentation/README.md) | Supervised | A label for every pixel |
+| [Vision Transformer](03_Computer_Vision/vision_transformer/README.md) | Supervised | Image patches become tokens |
+| [Data Augmentation](03_Computer_Vision/data_augmentation/README.md) | Training | New pictures, same label |
+
+**Next batch:** training techniques (regularisation, cross-validation, normalisation).

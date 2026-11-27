@@ -822,10 +822,11 @@
 
   R({
     id: "edge-detection", group: "Computer Vision", title: "Edge detection with the Sobel operator",
-    link: "04_Computer_Vision/01_Image_Fundamentals/", steps: 90, rate: 10,
+    link: "11_Algorithm_Atlas/03_Computer_Vision/edge_detection/", steps: 90, rate: 10,
+    params: [{ id: "thr", label: "edge threshold", min: 0.1, max: 0.9, step: 0.05, value: 0.4, fmt: (v) => (+v).toFixed(2) }],
     phases: [
-      { name: "Gradients", text: "Left: the image as brightness. Right: the <b>edge strength</b> at every pixel. Two 3&times;3 Sobel kernels measure how fast brightness changes left-right (<code>Gx</code>) and up-down (<code>Gy</code>). Edge strength is <code>&radic;(Gx&sup2; + Gy&sup2;)</code>." },
-      { name: "Any direction", text: "Because it combines both directions, edges at every angle show up as the square turns. Flat areas, bright or dark, give zero. Canny edge detection starts from exactly this gradient, then thins and links the edges." },
+      { name: "Gradients", text: "Left: the image as brightness. Right: the <b>edge strength</b> at every pixel. Two 3&times;3 Sobel kernels measure how fast brightness changes left-right (<code>Gx</code>) and up-down (<code>Gy</code>). Edge strength is <code>&radic;(Gx&sup2; + Gy&sup2;)</code>; pixels above the threshold are marked <code>#</code>." },
+      { name: "Any direction", text: "Because it combines both directions, edges at every angle show up as the square turns. Flat areas, bright or dark, give zero. A low threshold also keeps the weak edges of the grey half-circle; a high one keeps only the strong square. Canny starts from this gradient, then thins and links the edges." },
     ],
     phase: byRanges([0, 45]),
     init(S) { S.w = 28; S.h = 18; },
@@ -838,30 +839,40 @@
         return v;
       }));
     },
-    readouts(S, k) { return [["rotation", Math.round(k / 90 * 90) + "°"], ["kernel Gx", "[-1 0 1; -2 0 2; -1 0 1]"], ["kernel Gy", "Gx turned 90°"]]; },
-    render(g, S, k) {
-      const I = this.img(S, k), X0 = 2, OX = 34, Y0 = 2;
-      g.text(X0, 0, "image", 2); g.text(OX, 0, "edge strength", 2);
-      for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) {
-        g.shade(X0 + x, Y0 + y, I[y][x], 1);
-        if (x === 0 || y === 0 || x === S.w - 1 || y === S.h - 1) continue;
+    mag(S, k) {
+      const I = this.img(S, k);
+      return I.map((row, y) => row.map((_, x) => {
+        if (x === 0 || y === 0 || x === S.w - 1 || y === S.h - 1) return 0;
         const p = (dy, dx) => I[y + dy][x + dx];
         const gx = -p(-1, -1) - 2 * p(0, -1) - p(1, -1) + p(-1, 1) + 2 * p(0, 1) + p(1, 1);
         const gy = -p(-1, -1) - 2 * p(-1, 0) - p(-1, 1) + p(1, -1) + 2 * p(1, 0) + p(1, 1);
-        const m = Math.hypot(gx, gy) / 3.2;
-        g.shade(OX + x, Y0 + y, m, m > 0.4 ? 3 : 1);
+        return Math.hypot(gx, gy) / 3.2;
+      }));
+    },
+    readouts(S, k) {
+      const n = this.mag(S, k).flat().filter((m) => m > S.params.thr).length;
+      return [["rotation", Math.round(k / 90 * 90) + "°"], ["kernel Gx", "[-1 0 1; -2 0 2; -1 0 1]"], ["kernel Gy", "Gx turned 90°"], ["edge pixels (#)", n]];
+    },
+    render(g, S, k) {
+      const I = this.img(S, k), M = this.mag(S, k), X0 = 2, OX = 34, Y0 = 2;
+      g.text(X0, 0, "image", 2); g.text(OX, 0, "edges: # above threshold", 2);
+      for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) {
+        g.shade(X0 + x, Y0 + y, I[y][x], 1);
+        const m = M[y][x];
+        if (m > S.params.thr) g.set(OX + x, Y0 + y, "#", 3); else g.shade(OX + x, Y0 + y, m, 2);
       }
     },
   });
 
   R({
     id: "iou-detection", group: "Computer Vision", title: "Object detection: boxes and IoU",
-    link: "04_Computer_Vision/06_Object_Detection/", steps: 96, rate: 8,
+    link: "11_Algorithm_Atlas/03_Computer_Vision/object_detection/", steps: 96, rate: 8,
+    params: [{ id: "thr", label: "IoU needed", min: 0.3, max: 0.9, step: 0.05, value: 0.5, fmt: (v) => (+v).toFixed(2) }],
     phases: [
-      { name: "Hit", text: "The dashed box is the <b>ground truth</b> (where the object really is). The solid box is the model's <b>prediction</b>. <b>IoU</b> = overlap area &divide; combined area. IoU &ge; 0.5 usually counts as a correct detection." },
-      { name: "Miss", text: "The prediction drifted: the overlap is now too small, IoU &lt; 0.5, so this counts as a <b>false positive</b> and the object as <b>missed</b>. Detection metrics like mAP are built from exactly these IoU decisions. (The prediction here is simulated with a wobble.)" },
+      { name: "Hit", text: "The dashed box is the <b>ground truth</b> (where the object really is). The solid box is the model's <b>prediction</b>. <b>IoU</b> = overlap area &divide; combined area. Here IoU is at least the threshold (0.5 is the usual choice), so it counts as a correct detection." },
+      { name: "Miss", text: "The prediction drifted: the overlap is now too small (IoU below the threshold), so this counts as a <b>false positive</b> and the object as <b>missed</b>. Detection metrics like mAP are built from exactly these IoU decisions; a stricter threshold (e.g. 0.75) demands tighter boxes. (The prediction here is simulated with a wobble.)" },
     ],
-    phase(S, k) { return this.iou(this.boxes(k)) >= 0.5 ? 0 : 1; },
+    phase(S, k) { return this.iou(this.boxes(k)) >= S.params.thr ? 0 : 1; },
     boxes(k) {
       const t = k / 96 * Math.PI * 2;
       const gt = [10 + 6 * Math.sin(t), 5, 22, 10];
@@ -876,28 +887,29 @@
     readouts(S, k) {
       const [a, b] = this.boxes(k), ix = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])), iy = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
       const I = ix * iy, U = a[2] * a[3] + b[2] * b[3] - I;
-      return [["overlap area", I.toFixed(0)], ["union area", U.toFixed(0)], ["IoU", (I / U).toFixed(2)], ["counts as", I / U >= 0.5 ? "correct (TP)" : "wrong (FP)"]];
+      return [["overlap area", I.toFixed(0)], ["union area", U.toFixed(0)], ["IoU", (I / U).toFixed(2)], ["counts as", I / U >= S.params.thr ? "correct (TP)" : "wrong (FP)"]];
     },
     render(g, S, k) {
-      const [a, b] = this.boxes(k), v = this.iou([a, b]);
+      const [a, b] = this.boxes(k), v = this.iou([a, b]), ok = v >= S.params.thr;
       // the object: a simple car drawn in ink
       const ox = Math.round(a[0]) + 3, oy = Math.round(a[1]) + 3;
       ["     ______", "  __/  |   \\__", " |  _      _  |", " '-(_)----(_)-'"].forEach((s, i) => g.text(ox, oy + i, s, 1));
       const ix0 = Math.max(a[0], b[0]), iy0 = Math.max(a[1], b[1]), ix1 = Math.min(a[0] + a[2], b[0] + b[2]), iy1 = Math.min(a[1] + a[3], b[1] + b[3]);
-      for (let y = Math.ceil(iy0); y < iy1; y++) for (let x = Math.ceil(ix0); x < ix1; x++) if (g.c[y * 64 + x] === " " && (x + y) % 2) g.set(x, y, ".", v >= 0.5 ? 3 : 5);
+      for (let y = Math.ceil(iy0); y < iy1; y++) for (let x = Math.ceil(ix0); x < ix1; x++) if (g.c[y * 64 + x] === " " && (x + y) % 2) g.set(x, y, ".", ok ? 3 : 5);
       g.box(a[0], a[1], a[2], a[3], 2, true);
-      g.box(b[0], b[1], b[2], b[3], v >= 0.5 ? 3 : 5);
-      g.text(Math.round(b[0]), Math.round(b[1]) - 1, `car  IoU ${v.toFixed(2)}`, v >= 0.5 ? 3 : 5);
-      g.text(44, 18, "- - ground truth", 2); g.text(44, 19, "--- prediction", v >= 0.5 ? 3 : 5); g.text(44, 20, "... overlap", 2);
+      g.box(b[0], b[1], b[2], b[3], ok ? 3 : 5);
+      g.text(Math.round(b[0]), Math.round(b[1]) - 1, `car  IoU ${v.toFixed(2)}`, ok ? 3 : 5);
+      g.text(44, 18, "- - ground truth", 2); g.text(44, 19, "--- prediction", ok ? 3 : 5); g.text(44, 20, "... overlap", 2);
     },
   });
 
   R({
     id: "segmentation-dice", group: "Computer Vision", title: "Segmentation: a label for every pixel",
-    link: "04_Computer_Vision/07_Image_Segmentation/", steps: 80, rate: 8,
+    link: "11_Algorithm_Atlas/03_Computer_Vision/segmentation/", steps: 80, rate: 8,
+    params: [{ id: "cut", label: "model's mask threshold", min: 0.7, max: 2, step: 0.05, value: 1.15, fmt: (v) => (+v).toFixed(2) }],
     phases: [
       { name: "Compare masks", text: "Segmentation gives every pixel a label: object or background. On the right, the model's mask is compared with the true mask pixel by pixel. <code>#</code> correct object pixels (TP), <code>+</code> wrongly added (FP), <code>-</code> missed (FN)." },
-      { name: "Score", text: "<b>IoU</b> = TP &divide; (TP + FP + FN). <b>Dice</b> = 2TP &divide; (2TP + FP + FN). Dice is always at least as large as IoU. Medical imaging papers usually report Dice. (The predicted mask here is simulated as a slightly shifted, smoothed copy.)" },
+      { name: "Score", text: "<b>IoU</b> = TP &divide; (TP + FP + FN). <b>Dice</b> = 2TP &divide; (2TP + FP + FN). Dice is always at least as large as IoU. Medical imaging papers usually report Dice. Raise the model's mask threshold and its mask shrinks: fewer <code>+</code> (FP), more <code>-</code> (FN). (The predicted mask here is simulated as a slightly shifted, smoothed copy.)" },
     ],
     phase: byRanges([0, 40]),
     init(S) { S.w = 28; S.h = 18; },
@@ -908,7 +920,7 @@
     },
     masks(S, k) {
       const gt = [], pr = [];
-      for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) { gt.push(this.field(k, x, y, 0) > 1); pr.push(this.field(k, x, y, 1.6 * Math.sin(k / 13)) > 1.15); }
+      for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) { gt.push(this.field(k, x, y, 0) > 1); pr.push(this.field(k, x, y, 1.6 * Math.sin(k / 13)) > S.params.cut); }
       return [gt, pr];
     },
     readouts(S, k) {
@@ -932,7 +944,7 @@
 
   R({
     id: "vit-patches", group: "Computer Vision", title: "Vision Transformer: an image becomes tokens",
-    link: "04_Computer_Vision/08_Vision_Transformers/", steps: 110, rate: 8,
+    link: "11_Algorithm_Atlas/03_Computer_Vision/vision_transformer/", steps: 110, rate: 8,
     phases: [
       { name: "Image", text: "A Vision Transformer cannot read a grid of pixels directly. It first treats the image like a sentence." },
       { name: "Cut into patches", text: "The image is cut into equal squares called <b>patches</b> (real ViTs use 16&times;16 pixels: a 224&times;224 image gives 14&times;14 = 196 patches). Here we use 12." },

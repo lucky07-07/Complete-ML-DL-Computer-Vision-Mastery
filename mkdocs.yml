@@ -54,6 +54,7 @@ extra_javascript:
   - assets/js/ascii-scenes.js
   - assets/js/atlas-scenes.js
   - assets/js/atlas-dl-scenes.js
+  - assets/js/atlas-cv-scenes.js
   - assets/js/site.js
 
 markdown_extensions:
