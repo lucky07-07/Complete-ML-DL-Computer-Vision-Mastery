@@ -1,7 +1,7 @@
 # Lesson 04 - Exponents and Logarithms
 
-> - **Prerequisites:** [Lesson 03 - Graphs, coordinates and distance](../03_Graphs_and_Coordinates/README.md)
-> - **Notebook:** [04_exponents_and_logarithms.ipynb](04_exponents_and_logarithms.ipynb)
+> - **Helpful background (optional):** [Lesson 03 - Graphs, coordinates and distance](../03_Graphs_and_Coordinates/README.md)
+> - **Notebook:** [open the notebook](04_exponents_and_logarithms.ipynb)
 > - **Next:** [Algebra chapter quiz](../../../08_Quizzes_and_Assessments/01_Chapter_Quizzes/00_Mathematics_01_Algebra_Quiz.md), then [Probability & Statistics](../../02_Probability_Statistics/README.md)
 > - **Time:** about 60 minutes of reading plus 20 minutes in the notebook
 > - **Hardware:** any laptop; the notebook runs in a few seconds

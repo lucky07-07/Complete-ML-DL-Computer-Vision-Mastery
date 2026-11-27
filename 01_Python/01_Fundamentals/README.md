@@ -2,21 +2,23 @@
 
 Writing and running your first programs.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Installing Python and using Jupyter Notebook
-- [ ] Variables and data types
-- [ ] Conditions and loops
-- [ ] Functions
-- [ ] Lists, tuples, sets and dictionaries
-- [ ] Object-oriented programming
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Installing Python and using Jupyter Notebook *(coming soon)*
+- Variables and data types *(coming soon)*
+- Conditions and loops *(coming soon)*
+- Functions *(coming soon)*
+- Lists, tuples, sets and dictionaries *(coming soon)*
+- Object-oriented programming *(coming soon)*
 
-Prerequisites: None.
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see None..
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

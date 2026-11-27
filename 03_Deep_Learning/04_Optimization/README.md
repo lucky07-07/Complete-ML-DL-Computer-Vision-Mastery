@@ -2,24 +2,26 @@
 
 How the weights are actually updated.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Learning rate, epochs, batch size
-- [ ] SGD and Momentum
-- [ ] RMSProp
-- [ ] Adam and AdamW
-- [ ] Learning-rate scheduling
-- [ ] Weight decay
-- [ ] Gradient clipping
-- [ ] Batch normalization
-- [ ] Layer normalization
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Learning rate, epochs, batch size *(coming soon)*
+- SGD and Momentum *(coming soon)*
+- RMSProp *(coming soon)*
+- Adam and AdamW *(coming soon)*
+- Learning-rate scheduling *(coming soon)*
+- Weight decay *(coming soon)*
+- Gradient clipping *(coming soon)*
+- Batch normalization *(coming soon)*
+- Layer normalization *(coming soon)*
 
-Prerequisites: [Backpropagation](../03_Backpropagation/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Backpropagation](../03_Backpropagation/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

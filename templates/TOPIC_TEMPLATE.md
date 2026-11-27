@@ -1,7 +1,7 @@
 # Topic Name
 
-> - **Prerequisites:** links to earlier lessons
-> - **Notebook:** link to the lesson notebook
+> - **Helpful background (optional):** links to earlier lessons worth revising
+> - **Notebook:** a link whose text is `open the notebook` (never the file name)
 > - **Next:** link to the following lesson
 > - **Time:** rough reading + notebook time
 > - **Hardware:** "Any laptop" or exact GPU / RAM needs plus the CPU-friendly alternative

@@ -2,19 +2,21 @@
 
 Generating images by learning to remove noise.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Forward noising process
-- [ ] Denoising network
-- [ ] DDPM
-- [ ] Latent diffusion
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Forward noising process *(coming soon)*
+- Denoising network *(coming soon)*
+- DDPM *(coming soon)*
+- Latent diffusion *(coming soon)*
 
-Prerequisites: [Autoencoders & VAEs](../08_Autoencoders_VAE/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Autoencoders & VAEs](../08_Autoencoders_VAE/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

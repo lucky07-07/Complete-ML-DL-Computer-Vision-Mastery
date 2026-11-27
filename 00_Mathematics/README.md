@@ -2,21 +2,23 @@
 
 The maths every later chapter stands on. Start with lesson 00, which explains why a computer needs maths at all.
 
-## Contents (in study order)
+## Contents
 
-- [x] [00 - What is mathematics, and why does a computer need it to learn?](00_Why_Mathematics/README.md)
-- [x] [01 - Algebra](01_Algebra/README.md): variables, functions, linear equations, graphs, exponents and logarithms (4 lessons + quiz)
-- [ ] 02 - Probability & Statistics: probability, conditional probability, Bayes' theorem, mean/median/mode, variance, distributions, permutations & combinations
-- [ ] 03 - Linear Algebra: vectors, matrices, matrix multiplication, dot products, eigenvalues & eigenvectors
-- [ ] 04 - Calculus: derivatives, partial derivatives, gradients, chain rule
-- [ ] 05 - Optimization: what 'best' means, minima, gradient descent
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- [00 - What is mathematics, and why does a computer need it to learn?](00_Why_Mathematics/README.md)
+- [01 - Algebra](01_Algebra/README.md): variables, functions, linear equations, graphs, exponents and logarithms (4 lessons + quiz)
+- [02 - Probability & Statistics](02_Probability_Statistics/README.md): probability, conditional probability, Bayes' theorem, mean/median/mode, variance, distributions, permutations & combinations *(lessons coming soon)*
+- [03 - Linear Algebra](03_Linear_Algebra/README.md): vectors, matrices, matrix multiplication, dot products, eigenvalues & eigenvectors *(lessons coming soon)*
+- [04 - Calculus](04_Calculus/README.md): derivatives, partial derivatives, gradients, chain rule *(lessons coming soon)*
+- [05 - Optimization](05_Optimization/README.md): what 'best' means, minima, gradient descent *(lessons coming soon)*
 
-Prerequisites: Basic school arithmetic. Nothing else.
+## Helpful background (optional)
 
-## Status
+None. Basic school arithmetic is enough.
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../README.md)

@@ -2,18 +2,20 @@
 
 Turning numbers into pictures you can reason about.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Matplotlib basics
-- [ ] Seaborn statistical plots
-- [ ] Plotly interactive plots
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Matplotlib basics *(coming soon)*
+- Seaborn statistical plots *(coming soon)*
+- Plotly interactive plots *(coming soon)*
 
-Prerequisites: [NumPy](../02_NumPy/README.md), [Pandas](../03_Pandas/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [NumPy](../02_NumPy/README.md), [Pandas](../03_Pandas/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

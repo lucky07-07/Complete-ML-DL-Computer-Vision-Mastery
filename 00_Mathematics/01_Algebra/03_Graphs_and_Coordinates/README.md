@@ -1,7 +1,7 @@
 # Lesson 03 - Graphs, Coordinates and Distance
 
-> - **Prerequisites:** [Lesson 02 - Linear equations and systems](../02_Linear_Equations/README.md)
-> - **Notebook:** [03_graphs_and_coordinates.ipynb](03_graphs_and_coordinates.ipynb)
+> - **Helpful background (optional):** [Lesson 02 - Linear equations and systems](../02_Linear_Equations/README.md)
+> - **Notebook:** [open the notebook](03_graphs_and_coordinates.ipynb)
 > - **Next:** [Lesson 04 - Exponents and logarithms](../04_Exponents_and_Logarithms/README.md)
 > - **Time:** about 50 minutes of reading plus 20 minutes in the notebook
 > - **Hardware:** any laptop; the notebook runs in a few seconds

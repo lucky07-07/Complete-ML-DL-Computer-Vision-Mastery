@@ -2,24 +2,26 @@
 
 The networks that shaped computer vision, one lesson each.
 
-## Contents (in study order)
+## Contents
 
-- [ ] LeNet
-- [ ] AlexNet
-- [ ] VGG
-- [ ] GoogLeNet / Inception
-- [ ] ResNet
-- [ ] DenseNet
-- [ ] MobileNet
-- [ ] EfficientNet
-- [ ] ConvNeXt
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- LeNet *(coming soon)*
+- AlexNet *(coming soon)*
+- VGG *(coming soon)*
+- GoogLeNet / Inception *(coming soon)*
+- ResNet *(coming soon)*
+- DenseNet *(coming soon)*
+- MobileNet *(coming soon)*
+- EfficientNet *(coming soon)*
+- ConvNeXt *(coming soon)*
 
-Prerequisites: [CNN](../../03_Deep_Learning/06_CNN/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [CNN](../../03_Deep_Learning/06_CNN/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

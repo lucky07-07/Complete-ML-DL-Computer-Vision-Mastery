@@ -2,24 +2,26 @@
 
 Hand-designed vision methods that still matter.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Thresholding
-- [ ] Morphological operations
-- [ ] Contours
-- [ ] HOG
-- [ ] SIFT, SURF, ORB
-- [ ] Feature matching
-- [ ] Optical flow
-- [ ] Perspective transformation
-- [ ] Image stitching
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Thresholding *(coming soon)*
+- Morphological operations *(coming soon)*
+- Contours *(coming soon)*
+- HOG *(coming soon)*
+- SIFT, SURF, ORB *(coming soon)*
+- Feature matching *(coming soon)*
+- Optical flow *(coming soon)*
+- Perspective transformation *(coming soon)*
+- Image stitching *(coming soon)*
 
-Prerequisites: [OpenCV](../02_OpenCV/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [OpenCV](../02_OpenCV/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

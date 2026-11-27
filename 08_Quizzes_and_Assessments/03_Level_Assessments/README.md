@@ -2,15 +2,17 @@
 
 Mixed tests across phases.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Beginner assessment (after Phases 0-1)
-- [ ] Intermediate assessment (after Phase 2)
-- [ ] Advanced assessment (after Phase 3)
-- [ ] Final comprehensive examination (after Phase 4)
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Status
+- Beginner assessment (after Phases 0-1) *(coming soon)*
+- Intermediate assessment (after Phase 2) *(coming soon)*
+- Advanced assessment (after Phase 3) *(coming soon)*
+- Final comprehensive examination (after Phase 4) *(coming soon)*
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

@@ -2,24 +2,26 @@
 
 Research-style projects.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Custom YOLO Object Detection
-- [ ] Medical Image Segmentation
-- [ ] Vision Transformer Classification
-- [ ] Image Captioning
-- [ ] Visual Question Answering
-- [ ] Video Action Recognition
-- [ ] CLIP-Based Image Retrieval
-- [ ] Zero-Shot Object Detection
-- [ ] Multimodal Audio-Video-Text Classification
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Custom YOLO Object Detection *(coming soon)*
+- Medical Image Segmentation *(coming soon)*
+- Vision Transformer Classification *(coming soon)*
+- Image Captioning *(coming soon)*
+- Visual Question Answering *(coming soon)*
+- Video Action Recognition *(coming soon)*
+- CLIP-Based Image Retrieval *(coming soon)*
+- Zero-Shot Object Detection *(coming soon)*
+- Multimodal Audio-Video-Text Classification *(coming soon)*
 
-Prerequisites: Phases 3 and 4
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see Phases 3 and 4.
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

@@ -2,21 +2,23 @@
 
 The programming tools used in every notebook. You can study this in parallel with the mathematics.
 
-## Contents (in study order)
+## Contents
 
-- [ ] 01 - Fundamentals: setup, Jupyter, variables, data types, conditions, loops, functions, collections, OOP
-- [ ] 02 - NumPy
-- [ ] 03 - Pandas
-- [ ] 04 - Visualization: Matplotlib, Seaborn, Plotly
-- [ ] 05 - Scikit-learn basics
-- [ ] 06 - Data preprocessing
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- [01 - Fundamentals](01_Fundamentals/README.md): setup, Jupyter, variables, data types, conditions, loops, functions, collections, OOP *(lessons coming soon)*
+- [02 - NumPy](02_NumPy/README.md) *(lessons coming soon)*
+- [03 - Pandas](03_Pandas/README.md) *(lessons coming soon)*
+- [04 - Visualization](04_Visualization/README.md): Matplotlib, Seaborn, Plotly *(lessons coming soon)*
+- [05 - Scikit-learn basics](05_Scikit_Learn_Basics/README.md) *(lessons coming soon)*
+- [06 - Data preprocessing](06_Data_Preprocessing/README.md) *(lessons coming soon)*
 
-Prerequisites: None. Start here if you have never written code.
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see None. Start here if you have never written code..
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../README.md)

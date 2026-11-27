@@ -1,6 +1,6 @@
 # Roadmap
 
-This is the full study plan. Topics are listed in the order you should learn them. Each phase ends with a checkpoint: a quiz, and the projects you are now ready to build.
+This is the full study plan. Topics are listed in a suggested order, but nothing is locked: jump to any topic you like. Each phase ends with a checkpoint: a quiz, and the projects you are now ready to build.
 
 ```mermaid
 flowchart TD
@@ -29,7 +29,7 @@ flowchart TD
     DET --> RES
 ```
 
-Read the arrows as "needed before". For example, you need Calculus before Optimization, and you need both Image Fundamentals and PyTorch before CNNs. Image Fundamentals only needs Phase 0, so you can start it early if you like.
+Read the arrows as "helps to know first". For example, Calculus makes Optimization easier, and Image Fundamentals and PyTorch make CNNs easier. Image Fundamentals only needs Phase 0, so you can start it early if you like.
 
 ---
 

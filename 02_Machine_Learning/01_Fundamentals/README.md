@@ -2,24 +2,26 @@
 
 The ideas every algorithm shares.
 
-## Contents (in study order)
+## Contents
 
-- [ ] AI vs ML vs DL
-- [ ] How machines learn
-- [ ] Traditional programming vs ML
-- [ ] Features and labels
-- [ ] Training, validation and testing
-- [ ] Parameters and hyperparameters
-- [ ] Training and inference
-- [ ] Underfitting and overfitting
-- [ ] Bias-variance trade-off
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- AI vs ML vs DL *(coming soon)*
+- How machines learn *(coming soon)*
+- Traditional programming vs ML *(coming soon)*
+- Features and labels *(coming soon)*
+- Training, validation and testing *(coming soon)*
+- Parameters and hyperparameters *(coming soon)*
+- Training and inference *(coming soon)*
+- Underfitting and overfitting *(coming soon)*
+- Bias-variance trade-off *(coming soon)*
 
-Prerequisites: [Lesson 00](../../00_Mathematics/00_Why_Mathematics/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Lesson 00](../../00_Mathematics/00_Why_Mathematics/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

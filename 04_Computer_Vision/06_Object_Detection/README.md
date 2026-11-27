@@ -2,25 +2,27 @@
 
 Finding where objects are, not just what they are.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Classification vs localisation vs detection
-- [ ] Bounding boxes and IoU
-- [ ] Non-Maximum Suppression
-- [ ] Anchor boxes
-- [ ] R-CNN, Fast R-CNN, Faster R-CNN
-- [ ] SSD
-- [ ] YOLO family
-- [ ] RetinaNet
-- [ ] DETR and RT-DETR
-- [ ] Real-time detection app
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Classification vs localisation vs detection *(coming soon)*
+- Bounding boxes and IoU *(coming soon)*
+- Non-Maximum Suppression *(coming soon)*
+- Anchor boxes *(coming soon)*
+- R-CNN, Fast R-CNN, Faster R-CNN *(coming soon)*
+- SSD *(coming soon)*
+- YOLO family *(coming soon)*
+- RetinaNet *(coming soon)*
+- DETR and RT-DETR *(coming soon)*
+- Real-time detection app *(coming soon)*
 
-Prerequisites: [Image Classification](../05_Image_Classification/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Image Classification](../05_Image_Classification/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

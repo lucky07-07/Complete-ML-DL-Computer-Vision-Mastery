@@ -2,19 +2,21 @@
 
 The standard library for classical image processing.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Reading, writing and displaying images
-- [ ] Drawing and annotation
-- [ ] Video capture
-- [ ] Geometric transforms
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Reading, writing and displaying images *(coming soon)*
+- Drawing and annotation *(coming soon)*
+- Video capture *(coming soon)*
+- Geometric transforms *(coming soon)*
 
-Prerequisites: [Image Fundamentals](../01_Image_Fundamentals/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Image Fundamentals](../01_Image_Fundamentals/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

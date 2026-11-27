@@ -2,20 +2,22 @@
 
 Making big models smaller, faster and cheaper.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Efficient fine-tuning: LoRA and QLoRA
-- [ ] Quantization
-- [ ] Knowledge distillation
-- [ ] Pruning
-- [ ] Edge AI and efficient inference
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Efficient fine-tuning: LoRA and QLoRA *(coming soon)*
+- Quantization *(coming soon)*
+- Knowledge distillation *(coming soon)*
+- Pruning *(coming soon)*
+- Edge AI and efficient inference *(coming soon)*
 
-Prerequisites: [Foundation Models](../01_Foundation_Models/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Foundation Models](../01_Foundation_Models/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

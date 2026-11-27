@@ -2,23 +2,25 @@
 
 Labelling every pixel.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Semantic, instance and panoptic segmentation
-- [ ] Masks, IoU, Dice, mean IoU
-- [ ] FCN
-- [ ] U-Net
-- [ ] SegNet
-- [ ] DeepLab
-- [ ] Mask R-CNN
-- [ ] Segment Anything (SAM) and SAM 2
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Semantic, instance and panoptic segmentation *(coming soon)*
+- Masks, IoU, Dice, mean IoU *(coming soon)*
+- FCN *(coming soon)*
+- U-Net *(coming soon)*
+- SegNet *(coming soon)*
+- DeepLab *(coming soon)*
+- Mask R-CNN *(coming soon)*
+- Segment Anything (SAM) and SAM 2 *(coming soon)*
 
-Prerequisites: [Object Detection](../06_Object_Detection/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Object Detection](../06_Object_Detection/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

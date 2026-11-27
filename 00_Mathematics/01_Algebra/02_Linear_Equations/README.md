@@ -1,7 +1,7 @@
 # Lesson 02 - Linear Equations and Systems
 
-> - **Prerequisites:** [Lesson 01 - Variables, expressions and functions](../01_Variables_and_Functions/README.md)
-> - **Notebook:** [02_linear_equations.ipynb](02_linear_equations.ipynb)
+> - **Helpful background (optional):** [Lesson 01 - Variables, expressions and functions](../01_Variables_and_Functions/README.md)
+> - **Notebook:** [open the notebook](02_linear_equations.ipynb)
 > - **Next:** [Lesson 03 - Graphs, coordinates and distance](../03_Graphs_and_Coordinates/README.md)
 > - **Time:** about 50 minutes of reading plus 20 minutes in the notebook
 > - **Hardware:** any laptop; the notebook runs in a few seconds

@@ -2,14 +2,16 @@
 
 Trusted sources used across the course. Every paper listed links to its primary source.
 
-## Contents (in study order)
+## Contents
 
-- [ ] [Books](Books/README.md)
-- [ ] [Research papers](Research_Papers/README.md)
-- [ ] [Official documentation](Official_Documentation/README.md)
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Status
+- [Books](Books/README.md) *(coming soon)*
+- [Research papers](Research_Papers/README.md) *(coming soon)*
+- [Official documentation](Official_Documentation/README.md) *(coming soon)*
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../README.md)

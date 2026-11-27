@@ -246,8 +246,7 @@ def write_nav() -> None:
         {"Practice": [sec("06_Hands_On_Projects", "Projects"), sec("07_Interview_Preparation", "Interview Prep"),
                       sec("08_Quizzes_and_Assessments", "Quizzes")]},
         {"Progress": "PROGRESS.md"},
-        {"Reference": [sec("09_Visual_Learning", "Diagrams"), sec("10_References", "Books & Papers"),
-                       {"Lesson template": "templates/TOPIC_TEMPLATE.md"}, {"Contributing": "CONTRIBUTING.md"}]},
+        {"Reference": [sec("09_Visual_Learning", "Diagrams"), sec("10_References", "Books & Papers")]},
     ]
     gen = {"INHERIT": "mkdocs.yml", "nav": nav}
     (ROOT / "mkdocs.gen.yml").write_text(json.dumps(gen, indent=1, ensure_ascii=False), encoding="utf-8")

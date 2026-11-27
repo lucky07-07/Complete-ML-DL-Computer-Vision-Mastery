@@ -32,7 +32,7 @@ Each lesson is short and follows the same order, so you always know where to loo
 | Quick revision | The whole lesson in a few bullets |
 | Further reading | 3 trusted sources |
 
-The blank template is in [templates/TOPIC_TEMPLATE.md](templates/TOPIC_TEMPLATE.md).
+The blank template is the [lesson template](templates/TOPIC_TEMPLATE.md).
 
 ---
 
@@ -51,26 +51,26 @@ flowchart LR
     R -.-> PR
 ```
 
-Solid arrows show the order to study. Dotted arrows show that projects open up as you finish each phase. Mathematics and Python can be studied side by side. The full plan with every topic is in [ROADMAP.md](ROADMAP.md).
+The arrows show one suggested path, not a rule: every subject is open, so start wherever you like. Solid arrows mean "helps to know first"; dotted arrows point to projects that use those skills. The full plan with every topic is on the [Roadmap](ROADMAP.md).
 
-| Phase | Folder | What you will be able to do |
+| Level | Subject | What you will be able to do |
 |-------|--------|-----------------------------|
-| 0A | [00_Mathematics](00_Mathematics/README.md) | Read and derive the formulas used in ML |
-| 0B | [01_Python](01_Python/README.md) | Write NumPy, Pandas and plotting code confidently |
-| 1 | [02_Machine_Learning](02_Machine_Learning/README.md) | Build, evaluate and compare classical ML models |
-| 2 | [03_Deep_Learning](03_Deep_Learning/README.md) | Build and train neural networks in PyTorch |
-| 3 | [04_Computer_Vision](04_Computer_Vision/README.md) | Classify, detect and segment images; use ViTs and CLIP |
-| 4 | [05_Latest_AI_Research](05_Latest_AI_Research/README.md) | Read current papers and judge what is production-ready |
-| - | [06_Hands_On_Projects](06_Hands_On_Projects/README.md) | End-to-end portfolio projects |
-| - | [07_Interview_Preparation](07_Interview_Preparation/README.md) | Answer ML / DL / CV interview questions |
-| - | [08_Quizzes_and_Assessments](08_Quizzes_and_Assessments/README.md) | Test yourself, with separate answer keys |
-| - | [09_Visual_Learning](09_Visual_Learning/README.md) | Revise from the big-picture diagrams |
-| - | [10_References](10_References/README.md) | Books, papers and documentation |
-| - | [11_Algorithm_Atlas](11_Algorithm_Atlas/README.md) | One hands-on page per algorithm |
+| 0A | [Mathematics](00_Mathematics/README.md) | Read and derive the formulas used in ML |
+| 0B | [Python](01_Python/README.md) | Write NumPy, Pandas and plotting code confidently |
+| 1 | [Machine Learning](02_Machine_Learning/README.md) | Build, evaluate and compare classical ML models |
+| 2 | [Deep Learning](03_Deep_Learning/README.md) | Build and train neural networks in PyTorch |
+| 3 | [Computer Vision](04_Computer_Vision/README.md) | Classify, detect and segment images; use ViTs and CLIP |
+| 4 | [Latest AI Research](05_Latest_AI_Research/README.md) | Read current papers and judge what is production-ready |
+| - | [Hands On Projects](06_Hands_On_Projects/README.md) | End-to-end portfolio projects |
+| - | [Interview Preparation](07_Interview_Preparation/README.md) | Answer ML / DL / CV interview questions |
+| - | [Quizzes and Assessments](08_Quizzes_and_Assessments/README.md) | Test yourself, with separate answer keys |
+| - | [Visual Learning](09_Visual_Learning/README.md) | Revise from the big-picture diagrams |
+| - | [References](10_References/README.md) | Books, papers and documentation |
+| - | [Algorithm Atlas](11_Algorithm_Atlas/README.md) | One hands-on page per algorithm |
 
-**Start here:** [Lesson 00 - What is mathematics, and why does a computer need it to learn?](00_Mathematics/00_Why_Mathematics/README.md)
+**New to all this?** A good first page is [Lesson 00 - What is mathematics, and why does a computer need it to learn?](00_Mathematics/00_Why_Mathematics/README.md)
 
-Track what you have finished in [PROGRESS.md](PROGRESS.md).
+Already know the basics? Jump straight into any subject above, or the [Algorithm Atlas](11_Algorithm_Atlas/README.md). Track what you finish on the [Progress](PROGRESS.md) page, in any order.
 
 ---
 
@@ -104,11 +104,11 @@ mkdocs serve -f mkdocs.gen.yml      # then open http://127.0.0.1:8000
 
 ## How to use a lesson
 
-1. Read the lesson's `README.md` from top to bottom. It is written to make sense without running anything.
+1. Read the lesson page from top to bottom. It is written to make sense without running anything.
 2. Open the lesson's notebook and run it cell by cell. Change the numbers and see what happens.
 3. Answer the MCQs *before* opening the answers.
 4. Do at least two practice exercises.
-5. Tick the topic in [PROGRESS.md](PROGRESS.md).
+5. Tick the topic on the [Progress](PROGRESS.md) page.
 6. Come back a week later and re-read only the Quick Revision section.
 
 ## Repository layout

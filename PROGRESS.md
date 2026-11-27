@@ -1,6 +1,6 @@
 # Progress Tracker
 
-Tick a box (`- [x]`) when you have read the notes, run the notebook, answered the MCQs and done at least two exercises.
+Tick a topic when you have finished it, in any order you like. Ticks only record your progress; they never lock or unlock anything.
 
 **Course status:** the *Content* column says whether the lesson has been written yet. The checkbox is yours.
 

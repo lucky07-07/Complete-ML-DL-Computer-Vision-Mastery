@@ -2,21 +2,23 @@
 
 First end-to-end projects.
 
-## Contents (in study order)
+## Contents
 
-- [ ] House Price Prediction
-- [ ] Student Performance Prediction
-- [ ] Spam Detection
-- [ ] Customer Segmentation
-- [ ] Handwritten Digit Recognition
-- [ ] Image Classification
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- House Price Prediction *(coming soon)*
+- Student Performance Prediction *(coming soon)*
+- Spam Detection *(coming soon)*
+- Customer Segmentation *(coming soon)*
+- Handwritten Digit Recognition *(coming soon)*
+- Image Classification *(coming soon)*
 
-Prerequisites: Phase 1 Supervised/Unsupervised Learning and Model Evaluation; the last two also need Phase 2 CNNs
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see Phase 1 Supervised/Unsupervised Learning and Model Evaluation; the last two also need Phase 2 CNNs.
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

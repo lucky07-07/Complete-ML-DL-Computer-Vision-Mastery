@@ -2,18 +2,20 @@
 
 Finding the best settings for a model, step by step.
 
-## Contents (in study order)
+## Contents
 
-- [ ] What optimization means
-- [ ] Minima and maxima
-- [ ] Gradient descent
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- What optimization means *(coming soon)*
+- Minima and maxima *(coming soon)*
+- Gradient descent *(coming soon)*
 
-Prerequisites: [Calculus](../04_Calculus/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Calculus](../04_Calculus/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

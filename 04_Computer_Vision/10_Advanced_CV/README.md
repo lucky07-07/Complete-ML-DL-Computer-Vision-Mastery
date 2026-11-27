@@ -2,25 +2,27 @@
 
 Research-level topics.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Self-supervised vision
-- [ ] Zero-shot and few-shot learning
-- [ ] Open-vocabulary detection
-- [ ] Visual grounding
-- [ ] Image retrieval
-- [ ] Diffusion-based image generation
-- [ ] Pose estimation
-- [ ] Depth estimation
-- [ ] 3D vision, NeRF, Gaussian Splatting
-- [ ] Vision-language and multimodal models
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Self-supervised vision *(coming soon)*
+- Zero-shot and few-shot learning *(coming soon)*
+- Open-vocabulary detection *(coming soon)*
+- Visual grounding *(coming soon)*
+- Image retrieval *(coming soon)*
+- Diffusion-based image generation *(coming soon)*
+- Pose estimation *(coming soon)*
+- Depth estimation *(coming soon)*
+- 3D vision, NeRF, Gaussian Splatting *(coming soon)*
+- Vision-language and multimodal models *(coming soon)*
 
-Prerequisites: [Vision Transformers](../08_Vision_Transformers/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Vision Transformers](../08_Vision_Transformers/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

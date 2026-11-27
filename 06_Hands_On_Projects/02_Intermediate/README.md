@@ -2,22 +2,24 @@
 
 Computer-vision projects with deep learning.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Face Mask Detection
-- [ ] Traffic Sign Recognition
-- [ ] Plant Disease Classification
-- [ ] Real-Time Object Detection
-- [ ] Facial Emotion Recognition
-- [ ] Image Segmentation
-- [ ] Document Image Classification
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Face Mask Detection *(coming soon)*
+- Traffic Sign Recognition *(coming soon)*
+- Plant Disease Classification *(coming soon)*
+- Real-Time Object Detection *(coming soon)*
+- Facial Emotion Recognition *(coming soon)*
+- Image Segmentation *(coming soon)*
+- Document Image Classification *(coming soon)*
 
-Prerequisites: Phase 3 lessons 04-07
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see Phase 3 lessons 04-07.
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)

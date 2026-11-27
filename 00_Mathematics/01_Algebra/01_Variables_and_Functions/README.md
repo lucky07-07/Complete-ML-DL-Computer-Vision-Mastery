@@ -1,7 +1,7 @@
 # Lesson 01 - Variables, Expressions and Functions
 
-> - **Prerequisites:** [Lesson 00](../../00_Why_Mathematics/README.md); school arithmetic.
-> - **Notebook:** [01_variables_and_functions.ipynb](01_variables_and_functions.ipynb)
+> - **Helpful background (optional):** [Lesson 00](../../00_Why_Mathematics/README.md); school arithmetic.
+> - **Notebook:** [open the notebook](01_variables_and_functions.ipynb)
 > - **Next:** [Lesson 02 - Linear equations and systems](../02_Linear_Equations/README.md)
 > - **Time:** about 50 minutes of reading plus 20 minutes in the notebook
 > - **Hardware:** any laptop; the notebook runs in a few seconds

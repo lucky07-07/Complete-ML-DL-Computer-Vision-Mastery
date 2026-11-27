@@ -2,22 +2,24 @@
 
 The tools used to build and train networks.
 
-## Contents (in study order)
+## Contents
 
-- [ ] Tensors
-- [ ] Autograd and computational graphs
-- [ ] GPU training (with CPU fallbacks)
-- [ ] Datasets and DataLoaders
-- [ ] Training loops
-- [ ] Model checkpoints
-- [ ] TensorFlow and Keras overview
+Start anywhere. Every page is open, and the order below is only a suggestion.
 
-## Before you start
+- Tensors *(coming soon)*
+- Autograd and computational graphs *(coming soon)*
+- GPU training (with CPU fallbacks) *(coming soon)*
+- Datasets and DataLoaders *(coming soon)*
+- Training loops *(coming soon)*
+- Model checkpoints *(coming soon)*
+- TensorFlow and Keras overview *(coming soon)*
 
-Prerequisites: [Optimization](../04_Optimization/README.md)
+## Helpful background (optional)
 
-## Status
+Not required: you can start here directly. To revise first, see [Optimization](../04_Optimization/README.md).
 
-Lessons are added one at a time. A ticked box means the lesson is written, its notebook runs, and it is marked done in [PROGRESS.md](../../PROGRESS.md).
+## Your progress
+
+New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
 [Back to the course home](../../README.md)
