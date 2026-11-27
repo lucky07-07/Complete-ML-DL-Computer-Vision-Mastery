@@ -6,7 +6,7 @@ Concept diagrams gathered from the lessons.
 
 Start anywhere. Every page is open, and the order below is only a suggestion.
 
-- [Lesson 00 figures](../../00_Mathematics/00_Why_Mathematics/images/) *(coming soon)*
+- [Lesson 00: Why Mathematics (six figures)](../../00_Mathematics/00_Why_Mathematics/README.md)
 
 ## Your progress
 

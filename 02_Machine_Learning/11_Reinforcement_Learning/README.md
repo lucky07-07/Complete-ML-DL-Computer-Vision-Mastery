@@ -1,25 +1,24 @@
-# Reinforcement Learning
+# 11 - Reinforcement Learning
 
-Learning by trial, error and reward.
+Learning by trial and error. An agent acts in an environment, receives rewards and learns which actions lead to the most reward over time: planning with a known model (value iteration), learning action values from experience (Q-learning, SARSA, deep Q-networks) and learning the policy directly (policy gradients, actor-critic, PPO).
 
-## Contents
+## Lessons
 
-Start anywhere. Every page is open, and the order below is only a suggestion.
+Start anywhere. Every lesson is open, and the order below is only a suggestion.
 
-- Agent, environment, state, action, reward *(coming soon)*
-- Policy and value function *(coming soon)*
-- Q-learning *(coming soon)*
-- Deep Q-Networks *(coming soon)*
-- Policy gradients *(coming soon)*
-- Actor-Critic *(coming soon)*
-- PPO *(coming soon)*
+1. [The Agent-Environment Loop](01_Agent_Environment_Loop/README.md): state, action, reward, next state: repeat
+2. [Markov Decision Processes and Value Iteration](02_Value_Iteration/README.md): plan by repeatedly looking one step ahead
+3. [Q-Learning and SARSA](03_Q_Learning/README.md): learn action values by trial and error, without a model
+4. [Deep Q-Networks (DQN)](04_Deep_Q_Networks/README.md): Q-learning with a neural network, a replay buffer and a target network
+5. [Policy Gradients (REINFORCE)](05_Policy_Gradients/README.md): make actions that paid off more likely
+6. [Actor-Critic and PPO](06_Actor_Critic_and_PPO/README.md): a critic judges each action; PPO clips updates so they stay safe
 
 ## Helpful background (optional)
 
-Not required: you can start here directly. To revise first, see [Probability](../../00_Mathematics/02_Probability_Statistics/README.md); DQN onwards needs [Neural Networks](../../03_Deep_Learning/01_Neural_Networks/README.md).
+Probability and expected value (Phase 0 maths); neural networks for the DQN lesson. All environments here are small and written from scratch in NumPy, so no extra library is needed.
 
 ## Your progress
 
-New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
+Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
-[Back to the course home](../../README.md)
+[All Machine Learning chapters](../README.md)

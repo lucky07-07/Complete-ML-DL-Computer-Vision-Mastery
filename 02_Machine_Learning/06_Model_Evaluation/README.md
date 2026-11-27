@@ -1,27 +1,25 @@
-# Model Evaluation
+# 06 - Model Evaluation
 
-How to know whether a model is actually good. Study this alongside your first supervised algorithms.
+How to tell whether a model is actually good: the confusion matrix, precision, recall and F1, multi-class averages, ROC and precision-recall curves, log loss, cross-validation, data leakage and class imbalance.
 
-## Contents
+## Lessons
 
-Start anywhere. Every page is open, and the order below is only a suggestion.
+Start anywhere. Every lesson is open, and the order below is only a suggestion.
 
-- Confusion matrix (TP, TN, FP, FN) *(coming soon)*
-- Accuracy, precision, recall, F1 *(coming soon)*
-- Macro and weighted F1 *(coming soon)*
-- ROC-AUC and PR-AUC *(coming soon)*
-- Log loss *(coming soon)*
-- Cross-validation and stratified sampling *(coming soon)*
-- Hyperparameter tuning *(coming soon)*
-- Data leakage *(coming soon)*
-- Class imbalance *(coming soon)*
+1. [Confusion Matrix, Precision, Recall and F1](01_Confusion_Matrix_Precision_Recall/README.md): count the four kinds of right and wrong answers, then combine them
+2. [Multi-class Metrics: Macro, Weighted and Micro F1](02_Multiclass_Metrics/README.md): score each class, then decide how much each class should count
+3. [ROC and Precision-Recall Curves](03_ROC_and_PR_Curves/README.md): look at every threshold at once and summarise with an area
+4. [Log Loss (Cross-Entropy)](04_Log_Loss/README.md): reward honest probabilities and punish confident mistakes
+5. [Cross-Validation](05_Cross_Validation/README.md): let every part of the data take a turn as the test set
+6. [Data Leakage](06_Data_Leakage/README.md): a score that is too good to be true usually is
+7. [Class Imbalance](07_Class_Imbalance/README.md): when one class is rare, accuracy lies and the model ignores it
 
 ## Helpful background (optional)
 
-Not required: you can start here directly. To revise first, see [ML Fundamentals](../01_Fundamentals/README.md).
+None. Each lesson explains its own terms.
 
 ## Your progress
 
-New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
+Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
-[Back to the course home](../../README.md)
+[All Machine Learning chapters](../README.md)

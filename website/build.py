@@ -264,6 +264,11 @@ def main() -> None:
                 lessons.append(les)
     for md in sorted(OUT.rglob("*.md")):
         rewrite_md(md)
+    # notebooks render at <lesson>/<notebook>/, so their link to the lesson notes becomes ../
+    for nb in OUT.rglob("*.ipynb"):
+        text = nb.read_text(encoding="utf-8")
+        if "](README.md)" in text:
+            nb.write_text(text.replace("](README.md)", "](../)"), encoding="utf-8")
     write_pages(lessons)
     write_nav()
     n_cards = sum(len(l["cards"]) for l in lessons)

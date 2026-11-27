@@ -110,6 +110,73 @@ Tick a topic when you have finished it, in any order you like. Ticks only record
 | [ ] | [Feature Selection](02_Machine_Learning/05_Feature_Engineering/04_Feature_Selection/README.md) | Available |
 | [ ] | [Feature Creation](02_Machine_Learning/05_Feature_Engineering/05_Feature_Creation/README.md) | Available |
 
+### 06 - Model Evaluation
+
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Confusion Matrix, Precision, Recall and F1](02_Machine_Learning/06_Model_Evaluation/01_Confusion_Matrix_Precision_Recall/README.md) | Available |
+| [ ] | [Multi-class Metrics: Macro, Weighted and Micro F1](02_Machine_Learning/06_Model_Evaluation/02_Multiclass_Metrics/README.md) | Available |
+| [ ] | [ROC and Precision-Recall Curves](02_Machine_Learning/06_Model_Evaluation/03_ROC_and_PR_Curves/README.md) | Available |
+| [ ] | [Log Loss (Cross-Entropy)](02_Machine_Learning/06_Model_Evaluation/04_Log_Loss/README.md) | Available |
+| [ ] | [Cross-Validation](02_Machine_Learning/06_Model_Evaluation/05_Cross_Validation/README.md) | Available |
+| [ ] | [Data Leakage](02_Machine_Learning/06_Model_Evaluation/06_Data_Leakage/README.md) | Available |
+| [ ] | [Class Imbalance](02_Machine_Learning/06_Model_Evaluation/07_Class_Imbalance/README.md) | Available |
+
+### 07 - Hyperparameter Tuning
+
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Grid Search and Random Search](02_Machine_Learning/07_Hyperparameter_Tuning/01_Grid_and_Random_Search/README.md) | Available |
+| [ ] | [Bayesian Optimisation](02_Machine_Learning/07_Hyperparameter_Tuning/02_Bayesian_Optimisation/README.md) | Available |
+| [ ] | [Successive Halving and Hyperband](02_Machine_Learning/07_Hyperparameter_Tuning/03_Successive_Halving/README.md) | Available |
+
+### 08 - Regularisation and Optimisation
+
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Gradient Descent: Batch, Stochastic and Mini-batch](02_Machine_Learning/08_Regularisation_and_Optimisation/01_Gradient_Descent_Variants/README.md) | Available |
+| [ ] | [Ridge, Lasso and Elastic Net](02_Machine_Learning/08_Regularisation_and_Optimisation/02_Ridge_Lasso_Elastic_Net/README.md) | Available |
+| [ ] | [Early Stopping](02_Machine_Learning/08_Regularisation_and_Optimisation/03_Early_Stopping/README.md) | Available |
+
+### 09 - Model Interpretability
+
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Permutation Importance](02_Machine_Learning/09_Model_Interpretability/01_Permutation_Importance/README.md) | Available |
+| [ ] | [Partial Dependence and ICE Plots](02_Machine_Learning/09_Model_Interpretability/02_PDP_and_ICE/README.md) | Available |
+| [ ] | [Shapley Values and SHAP](02_Machine_Learning/09_Model_Interpretability/03_SHAP_Values/README.md) | Available |
+
+### 10 - Semi-Supervised and Self-Supervised Learning
+
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Self-Training and Pseudo-Labelling](02_Machine_Learning/10_Semi_Self_Supervised_Learning/01_Self_Training_and_Pseudo_Labelling/README.md) | Available |
+| [ ] | [Label Propagation](02_Machine_Learning/10_Semi_Self_Supervised_Learning/02_Label_Propagation/README.md) | Available |
+| [ ] | [Contrastive Learning (SimCLR and MoCo)](02_Machine_Learning/10_Semi_Self_Supervised_Learning/03_Contrastive_Learning/README.md) | Available |
+| [ ] | [Masked Modelling, BYOL and DINO](02_Machine_Learning/10_Semi_Self_Supervised_Learning/04_Masked_Modelling_BYOL_DINO/README.md) | Available |
+
+### 11 - Reinforcement Learning
+
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [The Agent-Environment Loop](02_Machine_Learning/11_Reinforcement_Learning/01_Agent_Environment_Loop/README.md) | Available |
+| [ ] | [Markov Decision Processes and Value Iteration](02_Machine_Learning/11_Reinforcement_Learning/02_Value_Iteration/README.md) | Available |
+| [ ] | [Q-Learning and SARSA](02_Machine_Learning/11_Reinforcement_Learning/03_Q_Learning/README.md) | Available |
+| [ ] | [Deep Q-Networks (DQN)](02_Machine_Learning/11_Reinforcement_Learning/04_Deep_Q_Networks/README.md) | Available |
+| [ ] | [Policy Gradients (REINFORCE)](02_Machine_Learning/11_Reinforcement_Learning/05_Policy_Gradients/README.md) | Available |
+| [ ] | [Actor-Critic and PPO](02_Machine_Learning/11_Reinforcement_Learning/06_Actor_Critic_and_PPO/README.md) | Available |
+
+### 12 - Real-World Applications
+
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Case Study: Breast Cancer Screening](02_Machine_Learning/12_Real_World_Applications/01_Breast_Cancer_Screening/README.md) | Available |
+| [ ] | [Case Study: Predicting Diabetes Progression](02_Machine_Learning/12_Real_World_Applications/02_Diabetes_Progression/README.md) | Available |
+| [ ] | [Case Study: Customer Segmentation](02_Machine_Learning/12_Real_World_Applications/03_Customer_Segmentation/README.md) | Available |
+| [ ] | [Case Study: Recommender Systems](02_Machine_Learning/12_Real_World_Applications/04_Recommender_Systems/README.md) | Available |
+
+- [ ] **Beginner assessment, part 2**
+
 ## Phase 2 - Deep Learning
 
 - [ ] Neurons: biological vs artificial

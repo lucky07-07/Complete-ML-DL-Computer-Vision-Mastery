@@ -224,6 +224,7 @@ def progress_md(chs):
         lines += [f"### {c['title']}", "", "| Done | Topic | Content |", "|:----:|-------|---------|"]
         lines += [f"| [ ] | [{L['title']}](02_Machine_Learning/{c['folder']}/{L['slug']}/README.md) | Available |" for L in c["lessons"]]
         lines.append("")
+    lines += ["- [ ] **Beginner assessment, part 2**", ""]
     return "\n".join(lines)
 
 
