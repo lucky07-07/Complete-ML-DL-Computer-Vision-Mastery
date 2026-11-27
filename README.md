@@ -8,6 +8,8 @@
 
 A self-study course that goes from "what is a number to a computer?" all the way to Vision Transformers, diffusion models and current research. Every topic is explained in plain English first, then with pictures, then with maths, then with working Python.
 
+**Read it as a website:** [lucky07-07.github.io/Complete-ML-DL-Computer-Vision-Mastery](https://lucky07-07.github.io/Complete-ML-DL-Computer-Vision-Mastery/). It has a live ASCII explainer for every topic (pause, step and scrub through the real algorithm), flashcards, an MCQ quiz and a progress tracker that remembers your ticks.
+
 > **Who is this for?** Anyone who knows school-level maths and wants to *understand* machine learning, not just call library functions. No prior ML, statistics or programming knowledge is assumed.
 
 ---
@@ -93,6 +95,16 @@ jupyter lab
 - **Phase 0 and Phase 1 run on any laptop.** No GPU is needed.
 - **PyTorch:** `requirements.txt` installs the default build. For a GPU build, use the selector at [pytorch.org/get-started](https://pytorch.org/get-started/locally/) and install that first.
 - **Heavy lessons** state their hardware and memory needs at the top and offer a smaller CPU-friendly version.
+
+### Build the website locally (optional)
+
+```bash
+pip install -r website/requirements.txt
+python website/build.py
+mkdocs serve -f mkdocs.gen.yml      # then open http://127.0.0.1:8000
+```
+
+`website/build.py` copies the lessons into `.site_docs/` and adds the website-only parts: the animated figures, the Visual Lab, the revision deck built from each lesson's interview questions and MCQs, and the progress tracker. The visuals live in `website/assets/js/ascii-scenes.js`. Each one runs the real algorithm from a fixed random seed, and everything on screen is driven by a single step counter, so you can pause, step and scrub to any moment.
 
 ## How to use a lesson
 
