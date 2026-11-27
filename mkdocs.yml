@@ -52,6 +52,7 @@ extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
   - assets/js/ascii-engine.js
   - assets/js/ascii-scenes.js
+  - assets/js/atlas-scenes.js
   - assets/js/site.js
 
 markdown_extensions:

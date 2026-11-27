@@ -108,6 +108,9 @@ def rewrite_md(path: Path) -> None:
         cls = "ink-figs two" if len(SCENES[key]) > 1 else "ink-figs"
         text = re.sub(r"^(# .+\n)", lambda m: m.group(1) + f'\n<div class="{cls}">\n{figs}\n</div>\n', text, count=1, flags=re.M)
 
+    # 3b. a full hands-on explainer wherever a page asks for one: <!-- visual: scene-id -->
+    text = re.sub(r"<!-- visual: ([\w-]+) -->", r'<div class="ink-sheet bare" data-scene="\1"></div>', text)
+
     # 4. progress tracker: checkboxes inside tables become real inputs
     if path == OUT / "PROGRESS.md":
         text = re.sub(r"^\| \[ \] \|", '| <input type="checkbox" class="track"> |', text, flags=re.M)
@@ -236,6 +239,7 @@ def write_nav() -> None:
         {"Course": [{"How to use this course": "guide.md"}, {"Roadmap": "ROADMAP.md"},
                     sec("00_Mathematics"), sec("01_Python"), sec("02_Machine_Learning"),
                     sec("03_Deep_Learning"), sec("04_Computer_Vision"), sec("05_Latest_AI_Research")]},
+        {"Atlas": nav_for(Path("11_Algorithm_Atlas"))},
         {"Visual Lab": [{"Gallery": "visuals/index.md"}, {"Explainer": "visuals/explainer.md"}]},
         {"Revise": "revise/index.md"},
         {"Practice": [sec("06_Hands_On_Projects", "Projects"), sec("07_Interview_Preparation", "Interview Prep"),

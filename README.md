@@ -71,6 +71,7 @@ Solid arrows show the order to study. Dotted arrows show that projects open up a
 | - | [08_Quizzes_and_Assessments](08_Quizzes_and_Assessments/README.md) | Test yourself, with separate answer keys |
 | - | [09_Visual_Learning](09_Visual_Learning/README.md) | Revise from the big-picture diagrams |
 | - | [10_References](10_References/README.md) | Books, papers and documentation |
+| - | [11_Algorithm_Atlas](11_Algorithm_Atlas/README.md) | One hands-on page per algorithm |
 
 **Start here:** [Lesson 00 - What is mathematics, and why does a computer need it to learn?](00_Mathematics/00_Why_Mathematics/README.md)
 
@@ -131,7 +132,8 @@ Complete-ML-DL-Computer-Vision-Mastery/
 ├── 07_Interview_Preparation/
 ├── 08_Quizzes_and_Assessments/
 ├── 09_Visual_Learning/
-└── 10_References/
+├── 10_References/
+└── 11_Algorithm_Atlas/         one page per algorithm
 ```
 
 Each lesson lives in its own folder:
