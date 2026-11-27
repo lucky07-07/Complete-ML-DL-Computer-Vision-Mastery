@@ -33,3 +33,9 @@ secrets*
 .claude/
 .DS_Store
 Thumbs.db
+
+# Website build output
+.site_docs/
+site/
+mkdocs.gen.yml
+.cache/

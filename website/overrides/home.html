@@ -1,0 +1,32 @@
+{% extends "main.html" %}
+
+{% block tabs %}{{ super() }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="hero-crumb">ML · DL · CV Mastery <span>/ Learn</span></p>
+  <h1 class="hero-title">Learn machine learning<br>from the <em>pixel</em> up.</h1>
+  <p class="hero-sub">A free course from school maths to Vision Transformers. Plain-English notes, runnable notebooks,
+    and a live ASCII explainer for every idea, running the real algorithm.</p>
+  <div class="hero-cta">
+    <a class="btn primary" href="00_Mathematics/00_Why_Mathematics/">Start lesson 00</a>
+    <a class="btn" href="visuals/">Open the Visual Lab</a>
+    <a class="btn" href="revise/">Revise</a>
+  </div>
+</section>
+
+<section class="corridor-wrap" aria-label="Topic explainers">
+  <div class="corridor-label"><span id="corr-group">Mathematics</span> / <b id="corr-title"></b></div>
+  <div class="corridor" id="corridor" tabindex="0"></div>
+  <p class="corridor-hint">Scroll, drag or use &larr; &rarr; to walk the corridor. Click the front frame to open it.</p>
+</section>
+
+<section class="phase-grid" aria-label="Course phases">
+  <a class="phase-card" href="00_Mathematics/" data-sec="Phase 0A - Mathematics"><span class="card-label">Phase 0A</span><div class="card"><h3>Mathematics</h3><p>Numbers, functions, probability, vectors, derivatives, gradient descent.</p><div class="meter"><i></i></div></div></a>
+  <a class="phase-card" href="01_Python/" data-sec="Phase 0B - Python"><span class="card-label">Phase 0B</span><div class="card"><h3>Python</h3><p>NumPy, Pandas, plotting, scikit-learn, preprocessing.</p><div class="meter"><i></i></div></div></a>
+  <a class="phase-card" href="02_Machine_Learning/" data-sec="Phase 1 - Machine Learning"><span class="card-label">Phase 1</span><div class="card"><h3>Machine Learning</h3><p>Regression to boosting, clustering, RL, evaluation.</p><div class="meter"><i></i></div></div></a>
+  <a class="phase-card" href="03_Deep_Learning/" data-sec="Phase 2 - Deep Learning"><span class="card-label">Phase 2</span><div class="card"><h3>Deep Learning</h3><p>Neurons, backprop, PyTorch, CNNs, Transformers, diffusion.</p><div class="meter"><i></i></div></div></a>
+  <a class="phase-card" href="04_Computer_Vision/" data-sec="Phase 3 - Computer Vision"><span class="card-label">Phase 3</span><div class="card"><h3>Computer Vision</h3><p>Pixels to detection, segmentation, ViTs, CLIP, 3D.</p><div class="meter"><i></i></div></div></a>
+  <a class="phase-card" href="05_Latest_AI_Research/" data-sec="Phase 4 - Latest AI Research"><span class="card-label">Phase 4</span><div class="card"><h3>Latest Research</h3><p>Foundation models, VLMs, efficient AI, what is next.</p><div class="meter"><i></i></div></div></a>
+</section>
+{% endblock %}
