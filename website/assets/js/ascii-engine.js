@@ -11,6 +11,9 @@
  *   phases: [{name, text}], phase(S, k) -> index into phases,
  *   readouts(S, k) -> [[label, value], ...],
  *   init(S, rng), render(g, S, k, f)
+ * SVG scenes (svg: true, optional size: [W, H], default 640 x 360) use
+ *   draw(V, S, k, f) instead of render; V is a VIZ.Ctx (viz-kit.js) and
+ *   pointer() receives viewBox coordinates instead of grid cells.
  * Optional, for hands-on scenes:
  *   params: [{id, label, min, max, step, value, fmt}]  -> sliders; S.params[id]
  *   compute(S)        re-runs the algorithm after a slider or pointer change
@@ -151,9 +154,11 @@
     }
     bindPointer() {
       const s = this.scene; if (!s.pointer) return;
-      const c = this.canvas; let down = false;
+      const c = this.svgEl || this.canvas; let down = false;
       c.style.cursor = "crosshair"; c.style.touchAction = "none";
-      const at = (e) => { const r = c.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / this.cw), Math.floor((e.clientY - r.top) / this.lh)]; };
+      const at = this.svgEl
+        ? (e) => { const pt = this.svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(this.svgEl.getScreenCTM().inverse()); return [q.x, q.y]; }
+        : (e) => { const r = c.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / this.cw), Math.floor((e.clientY - r.top) / this.lh)]; };
       const send = (e, type) => {
         const [gx, gy] = at(e), r = s.pointer(this.S, gx, gy, type);
         if (r === "compute") this.recompute(false); else if (r) this.render();
@@ -217,10 +222,21 @@
         });
         this.updatePlay();
       }
-      this.canvas = el("canvas");
-      this.canvas.setAttribute("role", "img");
-      this.canvas.setAttribute("aria-label", s.title);
-      this.stage.append(this.canvas);
+      if (s.svg) {
+        const [W, H] = s.size || [640, 360];
+        this.svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        this.svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        this.svgEl.setAttribute("class", "viz");
+        this.svgEl.setAttribute("role", "img");
+        this.svgEl.setAttribute("aria-label", s.title);
+        this.stage.append(this.svgEl);
+        this.V = new window.VIZ.Ctx(this.svgEl, W, H);
+      } else {
+        this.canvas = el("canvas");
+        this.canvas.setAttribute("role", "img");
+        this.canvas.setAttribute("aria-label", s.title);
+        this.stage.append(this.canvas);
+      }
       this.bindPointer();
     }
     nextPhase() {
@@ -232,6 +248,7 @@
     pause() { this.playing = false; this.updatePlay(); }
     updatePlay() { if (this.playBtn) { this.playBtn.innerHTML = this.playing ? "||" : "&#9654;"; this.playBtn.classList.toggle("on", this.playing); } }
     resize() {
+      if (this.svgEl) { this.render(); return; }
       const dpr = window.devicePixelRatio || 1, W = this.stage.clientWidth || 320;
       const ctx = this.canvas.getContext("2d");
       ctx.font = "100px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
@@ -254,9 +271,8 @@
     }
     render() {
       const s = this.scene, k = Math.min(this.k, s.steps - 1), f = this.d - Math.floor(this.d);
-      this.g.clear();
-      s.render(this.g, this.S, k, f);
-      this.paint();
+      if (this.V) { this.V.clear(); s.draw(this.V, this.S, k, f); }
+      else { this.g.clear(); s.render(this.g, this.S, k, f); this.paint(); }
       const pi = s.phase(this.S, k), ph = s.phases[pi];
       if (this.mode === "figure") {
         if (pi === this.lastPhase) return;

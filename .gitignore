@@ -39,3 +39,5 @@ Thumbs.db
 site/
 mkdocs.gen.yml
 .cache/
+
+catboost_info/

@@ -54,81 +54,61 @@ Tick a topic when you have finished it, in any order you like. Ticks only record
 
 ## Phase 1 - Machine Learning
 
-**Fundamentals**
+### 01 - Machine Learning Fundamentals
 
-- [ ] AI vs ML vs DL
-- [ ] How machines learn; traditional programming vs ML
-- [ ] Features and labels
-- [ ] Training, validation and testing
-- [ ] Parameters and hyperparameters
-- [ ] Training and inference
-- [ ] Underfitting and overfitting
-- [ ] Bias-variance trade-off
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [What is Machine Learning?](02_Machine_Learning/01_Fundamentals/01_What_is_Machine_Learning/README.md) | Available |
+| [ ] | [How Machines Learn: the Training Loop](02_Machine_Learning/01_Fundamentals/02_How_Machines_Learn/README.md) | Available |
+| [ ] | [Features and Labels](02_Machine_Learning/01_Fundamentals/03_Features_and_Labels/README.md) | Available |
+| [ ] | [Training, Validation and Test Sets](02_Machine_Learning/01_Fundamentals/04_Train_Validation_Test/README.md) | Available |
+| [ ] | [Underfitting, Overfitting and the Bias-Variance Trade-off](02_Machine_Learning/01_Fundamentals/05_Overfitting_and_Bias_Variance/README.md) | Available |
+| [ ] | [The Machine Learning Workflow](02_Machine_Learning/01_Fundamentals/06_The_ML_Workflow/README.md) | Available |
 
-**Supervised learning**
+### 02 - Supervised Learning
 
-- [ ] Linear Regression
-- [ ] Multiple Linear Regression
-- [ ] Polynomial Regression
-- [ ] Logistic Regression
-- [ ] K-Nearest Neighbors
-- [ ] Decision Trees
-- [ ] Random Forest
-- [ ] Extra Trees
-- [ ] Support Vector Machines
-- [ ] Naive Bayes
-- [ ] Gradient Boosting
-- [ ] AdaBoost
-- [ ] XGBoost
-- [ ] LightGBM
-- [ ] CatBoost
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Linear Regression](02_Machine_Learning/02_Supervised_Learning/01_Linear_Regression/README.md) | Available |
+| [ ] | [Multiple and Polynomial Regression](02_Machine_Learning/02_Supervised_Learning/02_Multiple_and_Polynomial_Regression/README.md) | Available |
+| [ ] | [Logistic Regression](02_Machine_Learning/02_Supervised_Learning/03_Logistic_Regression/README.md) | Available |
+| [ ] | [K-Nearest Neighbours (k-NN)](02_Machine_Learning/02_Supervised_Learning/04_K_Nearest_Neighbours/README.md) | Available |
+| [ ] | [Naive Bayes](02_Machine_Learning/02_Supervised_Learning/05_Naive_Bayes/README.md) | Available |
+| [ ] | [Support Vector Machines (SVM)](02_Machine_Learning/02_Supervised_Learning/06_Support_Vector_Machines/README.md) | Available |
+| [ ] | [Decision Trees](02_Machine_Learning/02_Supervised_Learning/07_Decision_Trees/README.md) | Available |
 
-**Model evaluation**
+### 03 - Ensemble Learning
 
-- [ ] Confusion matrix (TP, TN, FP, FN)
-- [ ] Accuracy, precision, recall, F1
-- [ ] Macro and weighted F1
-- [ ] ROC-AUC and PR-AUC
-- [ ] Log loss
-- [ ] Cross-validation and stratified sampling
-- [ ] Hyperparameter tuning
-- [ ] Data leakage
-- [ ] Class imbalance
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Bagging, Random Forest and Extra Trees](02_Machine_Learning/03_Ensemble_Learning/01_Bagging_and_Random_Forest/README.md) | Available |
+| [ ] | [AdaBoost](02_Machine_Learning/03_Ensemble_Learning/02_AdaBoost/README.md) | Available |
+| [ ] | [Gradient Boosting](02_Machine_Learning/03_Ensemble_Learning/03_Gradient_Boosting/README.md) | Available |
+| [ ] | [XGBoost, LightGBM and CatBoost](02_Machine_Learning/03_Ensemble_Learning/04_XGBoost_LightGBM_CatBoost/README.md) | Available |
+| [ ] | [Voting and Stacking](02_Machine_Learning/03_Ensemble_Learning/05_Voting_and_Stacking/README.md) | Available |
 
-**Unsupervised learning**
+### 04 - Unsupervised Learning
 
-- [ ] K-Means
-- [ ] Hierarchical clustering
-- [ ] DBSCAN
-- [ ] Gaussian Mixture Models
-- [ ] PCA
-- [ ] t-SNE
-- [ ] UMAP
-- [ ] Association rule mining
-- [ ] Anomaly detection
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [K-Means Clustering](02_Machine_Learning/04_Unsupervised_Learning/01_K_Means/README.md) | Available |
+| [ ] | [Hierarchical Clustering](02_Machine_Learning/04_Unsupervised_Learning/02_Hierarchical_Clustering/README.md) | Available |
+| [ ] | [DBSCAN](02_Machine_Learning/04_Unsupervised_Learning/03_DBSCAN/README.md) | Available |
+| [ ] | [Gaussian Mixture Models](02_Machine_Learning/04_Unsupervised_Learning/04_Gaussian_Mixture_Models/README.md) | Available |
+| [ ] | [Principal Component Analysis (PCA)](02_Machine_Learning/04_Unsupervised_Learning/05_PCA/README.md) | Available |
+| [ ] | [t-SNE and UMAP](02_Machine_Learning/04_Unsupervised_Learning/06_tSNE_and_UMAP/README.md) | Available |
+| [ ] | [Anomaly Detection with Isolation Forest](02_Machine_Learning/04_Unsupervised_Learning/07_Anomaly_Detection/README.md) | Available |
+| [ ] | [Association Rules (Apriori)](02_Machine_Learning/04_Unsupervised_Learning/08_Association_Rules/README.md) | Available |
 
-**Semi- and self-supervised learning**
+### 05 - Feature Engineering
 
-- [ ] Pseudo-labeling
-- [ ] Consistency regularization
-- [ ] Contrastive learning
-- [ ] Representation learning
-- [ ] SimCLR
-- [ ] MoCo
-- [ ] BYOL
-- [ ] DINO and DINOv2
-
-**Reinforcement learning**
-
-- [ ] Agent, environment, state, action, reward
-- [ ] Policy and value function
-- [ ] Q-learning
-- [ ] Deep Q-Networks
-- [ ] Policy gradients
-- [ ] Actor-Critic
-- [ ] PPO
-
-- [ ] **Beginner assessment, part 2**
+| Done | Topic | Content |
+|:----:|-------|---------|
+| [ ] | [Feature Scaling](02_Machine_Learning/05_Feature_Engineering/01_Feature_Scaling/README.md) | Available |
+| [ ] | [Encoding Categorical Features](02_Machine_Learning/05_Feature_Engineering/02_Encoding_Categorical_Features/README.md) | Available |
+| [ ] | [Handling Missing Values](02_Machine_Learning/05_Feature_Engineering/03_Missing_Values/README.md) | Available |
+| [ ] | [Feature Selection](02_Machine_Learning/05_Feature_Engineering/04_Feature_Selection/README.md) | Available |
+| [ ] | [Feature Creation](02_Machine_Learning/05_Feature_Engineering/05_Feature_Creation/README.md) | Available |
 
 ## Phase 2 - Deep Learning
 

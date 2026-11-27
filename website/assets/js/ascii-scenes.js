@@ -553,7 +553,7 @@
 
   R({
     id: "q-learning", group: "Machine Learning", title: "Reinforcement learning: an agent learns a path",
-    link: "02_Machine_Learning/05_Reinforcement_Learning/", seed: 4, steps: 1, rate: 7,
+    link: "02_Machine_Learning/11_Reinforcement_Learning/", seed: 4, steps: 1, rate: 7,
     phases: [
       { name: "Explore", text: "The agent <code>@</code> knows nothing. It wanders, mostly at random. Reaching <code>$</code> gives +1, falling in a pit <code>X</code> gives &minus;1, every move costs a little. After each move it updates a table of <b>Q-values</b>: how good each action is in each square." },
       { name: "Learning", text: "Good news travels backwards: squares next to the goal learn first, then their neighbours. The arrows show the best action the agent currently believes in for each square." },

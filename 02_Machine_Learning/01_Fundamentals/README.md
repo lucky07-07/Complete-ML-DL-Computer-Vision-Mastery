@@ -1,27 +1,24 @@
-# ML Fundamentals
+# 01 - Machine Learning Fundamentals
 
-The ideas every algorithm shares.
+What machine learning is, how a model learns from examples, and the habits that keep a model honest: features and labels, train/validation/test splits, overfitting and the full workflow.
 
-## Contents
+## Lessons
 
-Start anywhere. Every page is open, and the order below is only a suggestion.
+Start anywhere. Every lesson is open, and the order below is only a suggestion.
 
-- AI vs ML vs DL *(coming soon)*
-- How machines learn *(coming soon)*
-- Traditional programming vs ML *(coming soon)*
-- Features and labels *(coming soon)*
-- Training, validation and testing *(coming soon)*
-- Parameters and hyperparameters *(coming soon)*
-- Training and inference *(coming soon)*
-- Underfitting and overfitting *(coming soon)*
-- Bias-variance trade-off *(coming soon)*
+1. [What is Machine Learning?](01_What_is_Machine_Learning/README.md): rules written by people vs rules learned from examples; AI, ML and deep learning
+2. [How Machines Learn: the Training Loop](02_How_Machines_Learn/README.md): predict, measure the error, adjust, repeat; parameters vs hyperparameters; training vs inference
+3. [Features and Labels](03_Features_and_Labels/README.md): the inputs a model reads and the answer it predicts; regression vs classification
+4. [Training, Validation and Test Sets](04_Train_Validation_Test/README.md): splitting data so the score you report is honest
+5. [Underfitting, Overfitting and the Bias-Variance Trade-off](05_Overfitting_and_Bias_Variance/README.md): too simple, too complex, and the sweet spot in between
+6. [The Machine Learning Workflow](06_The_ML_Workflow/README.md): from a question to a deployed model, and back again
 
 ## Helpful background (optional)
 
-Not required: you can start here directly. To revise first, see [Lesson 00](../../00_Mathematics/00_Why_Mathematics/README.md).
+None. Each lesson explains its own terms.
 
 ## Your progress
 
-New lessons are added over time. Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
+Tick what you finish on the [Progress](../../PROGRESS.md) page, in any order you like.
 
-[Back to the course home](../../README.md)
+[All Machine Learning chapters](../README.md)

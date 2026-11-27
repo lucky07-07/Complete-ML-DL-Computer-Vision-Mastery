@@ -177,7 +177,7 @@ body { background: var(--bg); }
 .ink-param input[type=range] { width: 8.5rem; accent-color: var(--blue); }
 .ink-param output { min-width: 2.6rem; color: var(--blue); }
 .ink-hint { font-size: .68rem; color: var(--ink-2); }
-.ink-hint::before { content: "92  "; }
+.ink-hint::before { content: "\2192\00a0"; }
 .ink-timeline { position: relative; margin-top: .6rem; height: 34px; }
 .ink-segs { display: flex; height: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .ink-seg { display: flex; align-items: center; justify-content: center; font-size: .62rem; font-weight: 600; color: #fff; overflow: hidden; white-space: nowrap; border-right: 1px solid var(--paper); }
@@ -297,3 +297,35 @@ button.primary { background: var(--ink) !important; color: var(--paper) !importa
 
 /* atlas cards: the page already has the title, so the sheet drops its header and footer */
 .ink-sheet.bare .ink-head, .ink-sheet.bare .ink-foot { display: none; }
+
+/* ------------------------------------------------------------ SVG visuals (viz-kit.js) */
+.viz { display: block; width: 100%; height: auto; font-family: Inter, system-ui, sans-serif; user-select: none;
+  --v-ink: #1f2328; --v-soft: #f6f8fb; --v-faint: #8b929c; --v-grid: #e6e9ef; --v-paper: #ffffff;
+  --v-blue: #1677ff; --v-purple: #8b5cf6; --v-orange: #f97316; --v-green: #16a34a; --v-red: #e11d48; }
+[data-md-color-scheme="slate"] .viz { --v-ink: #e6e6e6; --v-soft: #1b1d21; --v-faint: #8d939c; --v-grid: #2b2f36; --v-paper: #141518;
+  --v-blue: #4c9bff; --v-purple: #a78bfa; --v-orange: #fb923c; --v-green: #34d399; --v-red: #fb7185; }
+.viz text { font-family: inherit; }
+.viz text.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.viz text.bold { font-weight: 700; }
+.viz .halo { stroke: var(--v-paper); stroke-width: 1.5; }
+.viz .box { fill: var(--v-paper); }
+.viz .pill { fill: var(--v-paper); stroke-width: 1.2; }
+.viz polyline, .viz path:not([class^="f-"]), .viz [class^="s-"] { fill: none; }
+.viz .f-ink { fill: var(--v-ink); } .viz .s-ink { stroke: var(--v-ink); } .viz .t-ink { fill: var(--v-ink); }
+.viz .f-soft { fill: var(--v-soft); } .viz .s-soft { stroke: var(--v-soft); } .viz .t-soft { fill: var(--v-soft); }
+.viz .f-faint { fill: var(--v-faint); } .viz .s-faint { stroke: var(--v-faint); } .viz .t-faint { fill: var(--v-faint); }
+.viz .f-grid { fill: var(--v-grid); } .viz .s-grid { stroke: var(--v-grid); } .viz .t-grid { fill: var(--v-grid); }
+.viz .f-paper { fill: var(--v-paper); } .viz .s-paper { stroke: var(--v-paper); } .viz .t-paper { fill: var(--v-paper); }
+.viz .f-blue { fill: var(--v-blue); } .viz .s-blue { stroke: var(--v-blue); } .viz .t-blue { fill: var(--v-blue); }
+.viz .f-purple { fill: var(--v-purple); } .viz .s-purple { stroke: var(--v-purple); } .viz .t-purple { fill: var(--v-purple); }
+.viz .f-orange { fill: var(--v-orange); } .viz .s-orange { stroke: var(--v-orange); } .viz .t-orange { fill: var(--v-orange); }
+.viz .f-green { fill: var(--v-green); } .viz .s-green { stroke: var(--v-green); } .viz .t-green { fill: var(--v-green); }
+.viz .f-red { fill: var(--v-red); } .viz .s-red { stroke: var(--v-red); } .viz .t-red { fill: var(--v-red); }
+.ink-stage svg.viz { border-radius: 6px; }
+@media (max-width: 600px) {
+  .ink-param input[type=range] { flex: 1; width: auto; }
+  .ink-sheet { padding: .6rem .5rem .5rem; }
+  .ink-transport { flex-wrap: wrap; }
+  .ink-controls { flex-direction: column; align-items: stretch; }
+  .ink-param { width: 100%; }
+}

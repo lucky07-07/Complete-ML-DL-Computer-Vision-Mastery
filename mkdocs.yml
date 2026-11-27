@@ -55,6 +55,11 @@ extra_javascript:
   - assets/js/atlas-scenes.js
   - assets/js/atlas-dl-scenes.js
   - assets/js/atlas-cv-scenes.js
+  - assets/js/viz-kit.js
+  - assets/js/ml-svg-a.js
+  - assets/js/ml-svg-b.js
+  - assets/js/ml-svg-c.js
+  - assets/js/ml-svg-d.js
   - assets/js/site.js
 
 markdown_extensions:

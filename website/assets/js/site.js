@@ -29,7 +29,7 @@
   function corridor() {
     const host = $("#corridor"); if (!host) return;
     document.body.classList.add("is-home");
-    const ids = A().order, frames = [];
+    const ids = A().order.filter((id) => !A().scenes[id].svg || A().scenes[id].featured), frames = [];
     ids.forEach((id, i) => {
       const s = A().scenes[id];
       const fr = document.createElement("div");

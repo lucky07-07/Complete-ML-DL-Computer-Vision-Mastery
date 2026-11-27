@@ -34,12 +34,6 @@ SCENES = {
     "00_Mathematics/03_Linear_Algebra": ["matrix-transform"],
     "00_Mathematics/04_Calculus": ["gradient-descent"],
     "00_Mathematics/05_Optimization": ["gradient-descent"],
-    "02_Machine_Learning": ["linear-regression"],
-    "02_Machine_Learning/01_Fundamentals": ["overfitting"],
-    "02_Machine_Learning/02_Supervised_Learning": ["linear-regression", "logistic-regression"],
-    "02_Machine_Learning/03_Unsupervised_Learning": ["k-means"],
-    "02_Machine_Learning/05_Reinforcement_Learning": ["q-learning"],
-    "02_Machine_Learning/06_Model_Evaluation": ["threshold-tradeoff"],
     "03_Deep_Learning": ["neural-network"],
     "03_Deep_Learning/01_Neural_Networks": ["neural-network"],
     "03_Deep_Learning/03_Backpropagation": ["neural-network"],
@@ -109,6 +103,7 @@ def rewrite_md(path: Path) -> None:
         text = re.sub(r"^(# .+\n)", lambda m: m.group(1) + f'\n<div class="{cls}">\n{figs}\n</div>\n', text, count=1, flags=re.M)
 
     # 3b. a full hands-on explainer wherever a page asks for one: <!-- visual: scene-id -->
+    text = re.sub(r"^> Interactive diagram: open this lesson on the \[course website\].*\n\n?", "", text, flags=re.M)
     text = re.sub(r"<!-- visual: ([\w-]+) -->", r'<div class="ink-sheet bare" data-scene="\1"></div>', text)
 
     # 4. progress tracker: checkboxes inside tables become real inputs
@@ -136,22 +131,29 @@ def section(text: str, name: str) -> str:
     return m.group(1) if m else ""
 
 
+def subsection(text: str, name: str) -> str:
+    m = re.search(rf"^### {re.escape(name)}\s*$(.*?)(?=^### |\Z)", text, re.M | re.S | re.I)
+    return m.group(1) if m else ""
+
+
 def parse_lesson(path: Path) -> dict | None:
     text = path.read_text(encoding="utf-8")
-    if not re.search(r"^## Quick revision\s*$", text, re.M | re.I):
+    quick = bool(re.search(r"^## Quick questions\s*$", text, re.M | re.I))
+    if not quick and not re.search(r"^## Quick revision\s*$", text, re.M | re.I):
         return None
     rel = path.parent.relative_to(OUT).as_posix()
     lesson = {"title": h1(text, rel), "url": rel + "/", "cards": [], "mcqs": [], "summary": ""}
     # flashcards from interview questions, tagged by level heading
     level = "Beginner"
-    for block in re.split(r"^### ", section(text, "Interview questions"), flags=re.M):
+    iq = subsection(section(text, "Quick questions"), "Interview questions") if quick else section(text, "Interview questions")
+    for block in re.split(r"^### ", iq, flags=re.M):
         head = block.split("\n", 1)[0].strip()
         if head in {"Beginner", "Intermediate", "Advanced", "Scenario-based"}:
             level = head
         for m in re.finditer(r"\*\*([QS]\d+)\. (.+?)\*\*\n(.+?)(?=\n\n|\Z)", block, re.S):
             lesson["cards"].append({"id": f"{rel}#{m.group(1)}", "level": level, "q": md_inline(m.group(2)), "a": md_inline(m.group(3))})
     # MCQs
-    mcq = section(text, "Test yourself")
+    mcq = subsection(section(text, "Quick questions"), "Check yourself") if quick else section(text, "Test yourself")
     answers = {}
     det = re.search(r"<details>(.*?)</details>", mcq, re.S)
     if det:
@@ -163,7 +165,7 @@ def parse_lesson(path: Path) -> dict | None:
         if n in answers and len(opts) == 4:
             lesson["mcqs"].append({"q": md_inline(m.group(2)), "options": [md_inline(o[1]) for o in opts],
                                    "answer": "abcd".index(answers[n][0]), "why": answers[n][1]})
-    lesson["summary"] = section(text, "Quick revision").strip().strip("-").strip()
+    lesson["summary"] = (section(text, "Meaning") if quick else section(text, "Quick revision")).strip().strip("-").strip()
     return lesson
 
 
